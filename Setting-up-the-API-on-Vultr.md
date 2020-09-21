@@ -43,9 +43,9 @@ enter y for yes
 
 ### Installing Fail2Ban (this is optional but recommended for larger communities that might see people trying to hack into their API
 If someone is trying to hack into it should block there IP for about 10 minutes, you can edit this in the config
-`sudo apt install fail2ban`
-`sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local`
-`sudo service fail2ban restart`
+* `sudo apt install fail2ban`
+* `sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local`
+* `sudo service fail2ban restart`
 
 ## Installing the Database (mongodb)
 1. Install `sudo apt-get install gnupg`
@@ -59,12 +59,12 @@ If someone is trying to hack into it should block there IP for about 10 minutes,
 9. `sudo systemctl status mongod`
 
 ## Installing the API Service
-* `sudo mkdir /var/opt/DayZWebApi`
-* `cd /var/opt/DayZWebApi`
-* `sudo wget https://github.com/daemonforge/DayZ-UniveralApi/releases/download/0.1-Linux/dayzwebservice-linux`
-* `sudo +x dayzwebservice-linux`
+1. `sudo mkdir /var/opt/DayZWebApi`
+2. `cd /var/opt/DayZWebApi`
+3. `sudo wget https://github.com/daemonforge/DayZ-UniveralApi/releases/download/0.1-Linux/dayzwebservice-linux`
+4. `sudo +x dayzwebservice-linux`
 
-* `sudo nano /etc/systemd/system/DayZWebService.service`
+5. `sudo nano /etc/systemd/system/DayZWebService.service`
 ```
 [Unit]
 Description=DayZ Webservice
@@ -82,9 +82,9 @@ WorkingDirectory=/var/opt/DayZWebApi
 [Install]
 WantedBy=multi-user.target
 ```
-* `sudo systemctl start DayZWebService`
-* `sudo systemctl enable DayZWebService`
-* `sudo journalctl -xe -u DayZWebService`
-* make sure you see `API Webservice  listening on port "443"! Go to https://localhost:443/`
+6. `sudo systemctl start DayZWebService`
+7. `sudo systemctl enable DayZWebService`
+8. `sudo journalctl -xe -u DayZWebService`
+9. make sure you see `API Webservice  listening on port "443"! Go to https://localhost:443/`
 For your first run you should also see the default config that was generated, you can also load this by editing it by calling 
-* `sudo cat /var/opt/DayZWebApi/config.json`
+10. `sudo cat /var/opt/DayZWebApi/config.json`
