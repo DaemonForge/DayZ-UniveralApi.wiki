@@ -88,3 +88,6 @@ WantedBy=multi-user.target
 9. make sure you see `API Webservice  listening on port "443"! Go to https://localhost:443/`
 For your first run you should also see the default config that was generated, you can also load this by editing it by calling 
 10. `sudo cat /var/opt/DayZWebApi/config.json`
+
+Open the port to the API
+1. `sudo ufw allow 443`
