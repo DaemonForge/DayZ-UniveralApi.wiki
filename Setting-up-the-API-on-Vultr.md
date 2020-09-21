@@ -3,7 +3,8 @@ If you are going to use Vultr like use this link to get 100$ in credits for your
 1. Buying a server from Vultr
 2. Setting up a Linux Server
 3. Securing the Linux Server
-4. 
+4. Installing the Database (MongoDB)
+5. Installing the API Service
 
 
 ## Setting up a Linux server
@@ -41,7 +42,9 @@ Next Run all updates
 `sudo ufw enable`
 enter y for yes
 
-### Installing Fail2Ban (this is optional but recommended for larger communities that might see people trying to hack into their API
+### Installing Fail2Ban 
+(this is optional but recommended for larger communities that might see people trying to hack into their API)
+
 If someone is trying to hack into it should block there IP for about 10 minutes, you can edit this in the config
 * `sudo apt install fail2ban`
 * `sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local`
@@ -89,10 +92,10 @@ WantedBy=multi-user.target
 For your first run you should also see the default config that was generated, you can also load this by editing it by calling 
 10. `sudo cat /var/opt/DayZWebApi/config.json`
 
-Open the port to the API
+### Open the port to the API
 1. `sudo ufw allow 443`
 
-Check your API
+### Check your API
 1. [reqbin.com](https://reqbin.com/) - Change to POST and use your server `https://[SERVERIP]/Status`
 * if you see this then it is working!
 ```json
