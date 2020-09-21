@@ -33,7 +33,7 @@ Connect to the server via putty [Putty Download](https://www.chiark.greenend.org
 Next Run all updates
 `sudo apt update && sudo apt upgrade -y`
 
-## Securing your Linux Box
+## Securing your Linux server
 `sudo apt install ufw`
 
 `sudo ufw allow ssh`
