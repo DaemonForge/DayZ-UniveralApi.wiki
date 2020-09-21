@@ -8,21 +8,24 @@ If you are going to use Vultr like use this link to get 100$ in credits for your
 
 ## Setting up a Linux server
 if you already know how to set up a Linux server just skip down to Installing MongoDB
-`nano /etc/ssh/sshd_conf`
 
+1. `nano /etc/ssh/sshd_conf`
 edit `PermitRootLogin` to be `no`
 ```
 PermitRootLogin no 
 ```
 Allow `PasswordAuthentication`
-```
+
 (add / Uncomment)
+```
 PasswordAuthentication yes
 ```
 run `service shhd restart`
 
 run `adduser dayz`
+
 and enter a secure password
+
 run `adduser dayz sudo`
 
 Connect to the server via putty [Putty Download](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
