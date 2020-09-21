@@ -91,3 +91,6 @@ For your first run you should also see the default config that was generated, yo
 
 Open the port to the API
 1. `sudo ufw allow 443`
+
+Check your API
+1. [reqbin.com](https://reqbin.com/) - Change to POST
