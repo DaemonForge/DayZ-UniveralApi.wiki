@@ -6,11 +6,10 @@ If your provider doesn't offer VPSs or they are too expensive you can use my rec
 If you are using Vultr See the steps below on how to buy a VPS from Vultr If you are using another provider follow the steps below to install on Debian 10
 
 1. Buying a server from Vultr
-2. Setting up a Linux Server
-3. Securing the Linux Server
-4. Installing the Database (MongoDB)
-5. Installing the API Service
-
+2. [Setting up a Linux server](#setting-up-a-linux-server)
+3. [Securing the Linux Server](#securing-your-linux-server)
+4. [Installing the Database (MongoDB)](#installing-the-database-mongodb)
+5. [Installing the API Service](#installing-the-api-service)
 
 ## Setting up a Linux server
 if you already know how to set up a Linux server just skip down to Installing MongoDB
@@ -56,7 +55,8 @@ If someone is trying to hack into it should block there IP for about 10 minutes,
 * `sudo service fail2ban restart`
 
 ## Installing the Database (mongodb)
-1. Install `sudo apt-get install gnupg`
+These are the steps for installing on Debian 10 if using a different operating system reference [Mongo DB official Documentaion](https://docs.mongodb.com/manual/administration/install-community/)
+1. Install `sudo apt-get install -y gnupg`
 2. `sudo wget -qO - https://www.mongodb.org/static/pgp/server-4.4.asc | sudo apt-key add -`
 3. `sudo echo "deb http://repo.mongodb.org/apt/debian buster/mongodb-org/4.4 main" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.4.list`
 4. `sudo apt-get update`
@@ -71,7 +71,6 @@ If someone is trying to hack into it should block there IP for about 10 minutes,
 2. `cd /var/opt/DayZWebApi`
 3. `sudo wget https://github.com/daemonforge/DayZ-UniveralApi/releases/download/0.1-Linux/dayzwebservice-linux`
 4. `sudo +x dayzwebservice-linux`
-
 5. `sudo nano /etc/systemd/system/DayZWebService.service`
 ```
 [Unit]
