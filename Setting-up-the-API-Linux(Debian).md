@@ -1,5 +1,10 @@
-If you are going to use Vultr like use this link to get 100$ in credits for your first month, it also gives me 25$ in credits at the same time 👍 
-[Referal Link For Vultr](https://www.vultr.com/?ref=8465298-6G)
+It is recomended to use a VPS(Virtual Private Server) as close as you can get to your servers, but if you have servers in multiple regions you can pick a place somewhere in the middle
+
+If your provider doesn't offer VPSs or they are too expensive you can use my recommendation Vultr 
+[Referal Link For Vultr](https://www.vultr.com/?ref=8465298-6G) if use this link to get 100$ in credits for your first month, it also gives me 25$ in credits at the same time 👍
+
+If you are using Vultr See the steps below on how to buy a VPS from Vultr If you are using another provider follow the steps below to install on Debian 10
+
 1. Buying a server from Vultr
 2. Setting up a Linux Server
 3. Securing the Linux Server
