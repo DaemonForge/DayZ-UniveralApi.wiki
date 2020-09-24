@@ -3,6 +3,8 @@
 
 **2. Just keep everything default it should look something like the below image**
 
+     __b - When you get to the page that ask you to choose "custom" or "complete" choose "complete"__
+
 **3. Once installed Run the installer and follow the prompts keeping everything default**
 
 **4. a. Confirm the installation, by opening MongoDBCompass**
