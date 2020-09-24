@@ -74,7 +74,7 @@ These are the steps for installing on Debian 10 if using a different operating s
 ## Installing the API Service
 1. `sudo mkdir /var/opt/DayZWebApi`
 2. `cd /var/opt/DayZWebApi`
-3. `sudo wget https://github.com/daemonforge/DayZ-UniveralApi/releases/download/0.1-Linux/dayzwebservice-linux`
+3. `sudo wget https://github.com/daemonforge/DayZ-UniveralApi/releases/download/0.4-Linux/dayzwebservice-linux`
 4. `sudo +x dayzwebservice-linux`
 5. `sudo nano /etc/systemd/system/DayZWebService.service`
 ```
