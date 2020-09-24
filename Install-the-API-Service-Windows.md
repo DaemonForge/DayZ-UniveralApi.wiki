@@ -42,6 +42,10 @@
 
    * _If you lose the AuthToken you can still get it from the config.json that will be generated in the folder_
 
+
+***
+
+
 # 3. Open Firewall port 443
 
 1. Open up "Windows Firewall with Advanced Security"
