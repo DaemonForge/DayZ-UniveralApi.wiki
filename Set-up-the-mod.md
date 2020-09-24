@@ -1,6 +1,7 @@
-Install mod from workshop 
-create folder `UApi` in the Profile Folder
-In that folder create a `UniversalApi.json`
+1. Install mod from workshop 
+2. create folder `UApi` in the Profile Folder
+3. In that folder create a `UniversalApi.json`
+
 with your details
 ```javascript
 {
