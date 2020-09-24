@@ -24,7 +24,7 @@
 
 
 # 2. Install Webservice
-**1. Download the latest windows release from [https://github.com/daemonforge/DayZ-UniveralApi/releases](Releases)**
+**1. Download the latest windows release from [Releases](https://github.com/daemonforge/DayZ-UniveralApi/releases)**
 
 
 **2. Copy `dayzwebservice-win.exe` into its own folder to make sure your files are organized**
