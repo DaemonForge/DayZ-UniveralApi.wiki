@@ -77,3 +77,15 @@
 
 
 6. Click Finish
+
+
+## Check if its working
+### Check your API
+1. [reqbin.com](https://reqbin.com/) - Change to POST and use your server `https:// [SERVERIP] /Status`
+* if you see this then it is working!
+```json
+{
+    "Status": "ok",
+    "Error": "null"
+}
+```
