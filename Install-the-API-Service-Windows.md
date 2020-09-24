@@ -86,6 +86,6 @@
 ```json
 {
     "Status": "ok",
-    "Error": "null"
+    "Error": "noauth"
 }
 ```
