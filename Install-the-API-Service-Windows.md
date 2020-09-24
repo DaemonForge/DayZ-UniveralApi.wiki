@@ -9,12 +9,12 @@
 **3. Once installed Run the installer and follow the prompts keeping everything default**
 
 
-**4. a Confirm the installation, by opening MongoDBCompass**
+**4. a. Confirm the installation, by opening MongoDBCompass**
 
 ![](https://images.dayzapi.dev/MongoDB/step4.PNG)
 
 
-**4. b Click connect**
+**4. b. Click connect**
 
 ![](https://images.dayzapi.dev/MongoDB/step5.PNG)
 
