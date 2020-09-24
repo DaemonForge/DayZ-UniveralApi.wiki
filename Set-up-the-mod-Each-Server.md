@@ -5,7 +5,7 @@
 with your details
 ```javascript
 {
-	"ServerURL": "https://1.1.1.1/", //Replace with your server IP
+	"ServerURL": "https://1.1.1.1/", //Replace with your API Server IP
 	"ServerID": "1",
 	"ServerAuth": "AUTHTOKEN", //Replace with your AUTH TOKEN
 	"QnAEnabled": 1
