@@ -65,12 +65,12 @@
 
 4. Choose "Port"
 
-![](https://images.dayzapi.dev/MongoDB/step10.PNG)
+![](https://images.dayzapi.dev/MongoDB/step11.PNG)
 
 
 4. Choose "TCP" and enter Port "443"
 
-![](https://images.dayzapi.dev/MongoDB/step10.PNG)
+![](https://images.dayzapi.dev/MongoDB/step12.PNG)
 
 
 5. Just Click Next (Keeping all Defaults) till you get to the last prompt to enter a name call it Something like "API Webservice"
