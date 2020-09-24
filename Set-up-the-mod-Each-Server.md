@@ -1,6 +1,6 @@
 1. Install mod from workshop  [Universal Api Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2237983606) Must Be both Server and Client
 2. create folder `UApi` in the Profile Folder
-3. In that folder create a `UniversalApi.json`
+3. In that folder create a file named `UniversalApi.json` with the following files
 
 with your details
 ```javascript
