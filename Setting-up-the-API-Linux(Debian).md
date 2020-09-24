@@ -11,48 +11,53 @@ If you are using Vultr See the steps below on how to buy a VPS from Vultr If you
 4. [Installing the Database (MongoDB)](#installing-the-database-mongodb)
 5. [Installing the API Service](#installing-the-api-service)
 
-## Setting up a Linux server
-if you already know how to set up a Linux server just skip down to Installing MongoDB
+## Setting up a Linux server from Vultr(or other providers that don't have SSH enabled by default)
+* If you already have access to the server via SSH skip to [Setting up continued](#Setting-up-continued)
+* If you already know how to set up a Linux server just skip down to Installing MongoDB
 
 1. `nano /etc/ssh/sshd_conf`
+
 edit `PermitRootLogin` to be `no`
 ```
 PermitRootLogin no 
 ```
-Allow `PasswordAuthentication`
+
+2. Allow `PasswordAuthentication`
 
 (add / Uncomment)
 ```
 PasswordAuthentication yes
 ```
-run `service shhd restart`
 
-run `adduser dayz`
+3. run `service shhd restart`
+
+4. run `adduser dayz`
 
 and enter a secure password
 
-run `adduser dayz sudo`
+5. run `adduser dayz sudo` 
 
+### Setting up continued
 Connect to the server via putty [Putty Download](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
 
-Next Run all updates
+Run all updates
 `sudo apt update && sudo apt upgrade -y`
 
 ## Securing your Linux server
-`sudo apt install ufw`
+1. `sudo apt install ufw`
 
-`sudo ufw allow ssh`
+2. `sudo ufw allow ssh` **DON'T MISS THIS STEP**
 
-`sudo ufw enable`
+3. `sudo ufw enable` 
 enter y for yes
 
 ### Installing Fail2Ban 
 (this is optional but recommended for larger communities that might see people trying to hack into their API)
 
 If someone is trying to hack into it should block there IP for about 10 minutes, you can edit this in the config
-* `sudo apt install fail2ban`
-* `sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local`
-* `sudo service fail2ban restart`
+1. `sudo apt install fail2ban`
+2. `sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local`
+3. `sudo service fail2ban restart`
 
 ## Installing the Database (mongodb)
 These are the steps for installing on Debian 10 if using a different operating system reference [Mongo DB official Documentaion](https://docs.mongodb.com/manual/administration/install-community/)
