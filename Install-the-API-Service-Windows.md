@@ -14,7 +14,7 @@
 ![](https://images.dayzapi.dev/MongoDB/step4.PNG)
 
 
-**4. b Click connect **
+**4. b Click connect**
 
 ![](https://images.dayzapi.dev/MongoDB/step5.PNG)
 
