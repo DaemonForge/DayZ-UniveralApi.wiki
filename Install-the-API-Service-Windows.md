@@ -3,11 +3,7 @@
 
 **2. Just keep everything default it should look something like the below image**
 
-![](https://images.dayzapi.dev/MongoDB/step1.PNG)
-
-
 **3. Once installed Run the installer and follow the prompts keeping everything default**
-
 
 **4. a. Confirm the installation, by opening MongoDBCompass**
 
