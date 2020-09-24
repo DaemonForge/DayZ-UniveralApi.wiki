@@ -9,7 +9,7 @@
 **3. Once installed Run the installer and follow the prompts keeping everything default**
 
 
-**4. a Confirm the installation, by opening MongoDBCompass**
+**4. a Confirm the installation, by opening MongoDBCompass **
 
 ![](https://images.dayzapi.dev/MongoDB/step4.PNG)
 
@@ -19,7 +19,7 @@
 ![](https://images.dayzapi.dev/MongoDB/step5.PNG)
 
 
-**4. c. (if you don't get any errors you are good to go)**
+**4. c. (if you don't get any errors you are good to go) **
 
 
 ***
