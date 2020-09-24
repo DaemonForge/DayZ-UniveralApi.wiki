@@ -110,6 +110,6 @@ For your first run you should also see the default config that was generated, yo
 ```json
 {
     "Status": "ok",
-    "Error": "null"
+    "Error": "noauth"
 }
 ```
