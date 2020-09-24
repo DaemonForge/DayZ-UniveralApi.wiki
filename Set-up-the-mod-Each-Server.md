@@ -2,12 +2,14 @@
 2. create folder `UApi` in the Profile Folder
 3. In that folder create a file named `UniversalApi.json` with the following files
 
-with your details
+with your details Copy this to each server profile
 ```javascript
 {
 	"ServerURL": "https://1.1.1.1/", //Replace with your API Server IP
 	"ServerID": "1",
-	"ServerAuth": "AUTHTOKEN", //Replace with your AUTH TOKEN
+	"ServerAuth": "SERVERAUTH", //Replace with your SERVERAUTH TOKEN from the API Server
 	"QnAEnabled": 1
 }
 ```
+
+* Remember to delete the comments from the 
