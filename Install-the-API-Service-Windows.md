@@ -43,7 +43,7 @@
    * _If you lose the AuthToken you can still get it from the config.json that will be generated in the folder_
 
 5. Open port 443 on your windows firewall and port forward if the server is sitting behind a firewall 
-* [Click Here if you Don't know how to open a windows firewall port](https://github.com/daemonforge/DayZ-UniveralApi/wiki/How-to-Open-Firewall-port-443)
+* _[Click Here if you Don't know how to open a windows firewall port](https://github.com/daemonforge/DayZ-UniveralApi/wiki/How-to-Open-Firewall-port-443)_
 
 ***
 
