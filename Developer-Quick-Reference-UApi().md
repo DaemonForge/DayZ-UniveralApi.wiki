@@ -1,81 +1,81 @@
 ## GetAuthToken
 This returns the AuthToken for the client or server depending on where it is called
 ```c
-	string UApi().GetAuthToken()
+string UApi().GetAuthToken()
 ```
 
 ## HasValidAuth
 Return true if the auth token is valid
 ```c
-        bool UApi().HasValidAuth()
+bool UApi().HasValidAuth()
 ```	
 
 ## FindPlayer 
 This returns DayZPlayer Object based on the GUID lots of mods use this just thought it would be useful to include
 ```c
-	DayZPlayer UApi().FindPlayer(string GUID)
+DayZPlayer UApi().FindPlayer(string GUID)
 ```
 
 ## DiscordMessage
 This is a simple prebuilt API call for discord webhooks simple usage is just `UApi().DiscordMessage( webhookUrl, message)` will send a message to the discord webhook for you
 ```c
-	void UApi().DiscordMessage(string webhookUrl, string message, string botName = "", string botAvatarUrl = "")
+void UApi().DiscordMessage(string webhookUrl, string message, string botName = "", string botAvatarUrl = "")
 ```
 
 ## DiscordObject
 More documentation to come but this will allow more complex discord messages with embeds to be sent 
 ```c
-	void UApi().DiscordObject(string webhookUrl, UApiDiscordObject discordObject)
+void UApi().DiscordObject(string webhookUrl, UApiDiscordObject discordObject)
 ```
 # Rest
 This is my Rest Class To make it easier to organize the calls.
 ```c
-	ref UniversalRest UApi().Rest()
+ref UniversalRest UApi().Rest()
 ```
 ## Rest - Post 
 This is pretty much just a prepackaged function to make simple rest calls with JSON Header
 ```c
-	void UApi().Rest().Post(string url, string jsonString = "{}", ref RestCallback UCBX = NULL)
+void UApi().Rest().Post(string url, string jsonString = "{}", ref RestCallback UCBX = NULL)
 ```
 ## Rest - BaseUrl
 This will return the Base Url of the Configed Universal web service
 ```c
-	string UApi().Rest().BaseUrl()
+string UApi().Rest().BaseUrl()
 ```
 
 ## Rest - PlayerSave
 This is the allows you to save player data to the MongoDB backend Simple usage is `UApi().Rest().PlayerSave(ModName, GUID, JSONString)`
 ```c
-	void UApi().Rest().PlayerSave(string mod, string guid, string jsonString, ref RestCallback UCBX = NULL, string auth = "")
+void UApi().Rest().PlayerSave(string mod, string guid, string jsonString, ref RestCallback UCBX = NULL, string auth = "")
 ```
 
 ## Rest - PlayerLoad
 This allows you to load the player data from database, simple usage is `UApi().Rest().PlayerLoad( ModName, GUID,  ref ConfigHolderClass)` where your ConfigHolderClass extends RestCallback it is recommended on the server side to also pass the default config's json so that way if the player doesn't exist it will create the default config for the player. See the (Sample config class)[https://github.com/daemonforge/DayZ-UniveralApi/wiki/Developer-Reference---Sample-Config]
 ```c
-	void UApi().Rest().PlayerLoad(string mod, string guid,  ref RestCallback UCBX, string jsonString = "{}",string auth = "")
+void UApi().Rest().PlayerLoad(string mod, string guid,  ref RestCallback UCBX, string jsonString = "{}",string auth = "")
 ```
 
 ## Rest - GlobalsSave
 This is the allows you to save Global Mod data to the MongoDB backend Simple usage is `UApi().Rest().GlobalsSave(ModName, JSONString)`
 ```c
-	void UApi().Rest().GlobalsSave(string mod, string jsonString, ref RestCallback UCBX = NULL, string auth = "")
+void UApi().Rest().GlobalsSave(string mod, string jsonString, ref RestCallback UCBX = NULL, string auth = "")
 ```
 
 ## Rest - GlobalsLoad
 This allows you to load global data from database, simple usage is `UApi().Rest().GlobalsLoad( ModName,  ref ConfigHolderClass)` where your ConfigHolderClass extends RestCallback it is recommended on the server side to also pass the default config's json so that way if the Global doesn't exist it will create the default config for the player. See the (Sample config class)[https://github.com/daemonforge/DayZ-UniveralApi/wiki/Developer-Reference---Sample-Config]
 ```c
-	void UApi().Rest().GlobalsLoad(string mod, ref RestCallback UCBX, string jsonString = "{}", string auth = "")
+void UApi().Rest().GlobalsLoad(string mod, ref RestCallback UCBX, string jsonString = "{}", string auth = "")
 ```
 
 ## Rest - Item(Object)
 Might change these to ObjectSave and ObjectLoad might make more sense
 
 ```c
-        void UApi().Rest().ItemSave(string mod, string itemId, string jsonString, ref RestCallback UCBX = NULL, string auth = "")
+void UApi().Rest().ItemSave(string mod, string itemId, string jsonString, ref RestCallback UCBX = NULL, string auth = "")
 ```
 
 ```c
-	void UApi().Rest().ItemLoad(string mod, string itemId, ref RestCallback UCBX, string jsonString = "{}", string auth = "")
+void UApi().Rest().ItemLoad(string mod, string itemId, ref RestCallback UCBX, string jsonString = "{}", string auth = "")
 ```
 
 ## Rest - GetAuth
@@ -87,5 +87,5 @@ This allows you to request a new AuthToken for a client this general should not 
 ## Rest - QnA
 This is just something I'm playing with maybe helpfull will probably be moved to UApi() though
 ```c
-	void UApi().Rest().QnA(string question, bool alwaysAnswer = true, ref RestCallback UCBX = NULL, string jsonString = "{}", string auth = "")
+void UApi().Rest().QnA(string question, bool alwaysAnswer = true, ref RestCallback UCBX = NULL, string jsonString = "{}", string auth = "")
 ```
