@@ -61,7 +61,8 @@ If someone is trying to hack into it should block there IP for about 10 minutes,
 
 ## Installing the Database (mongodb)
 _(Scroll up if you need instruction on how to set up a Linux server_
-These are the steps for installing on Debian 10 if using a different operating system reference [Mongo DB official Documentaion](https://docs.mongodb.com/manual/administration/install-community/)
+
+**These are the steps for installing on Debian 10 if using a different operating system reference [Mongo DB official Documentaion](https://docs.mongodb.com/manual/administration/install-community/)**
 1. Install `sudo apt-get install -y gnupg`
 2. `sudo wget -qO - https://www.mongodb.org/static/pgp/server-4.4.asc | sudo apt-key add -`
 3. `sudo echo "deb http://repo.mongodb.org/apt/debian buster/mongodb-org/4.4 main" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.4.list`
