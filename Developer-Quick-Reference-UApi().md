@@ -78,12 +78,6 @@ void UApi().Rest().ItemSave(string mod, string itemId, string jsonString, ref Re
 void UApi().Rest().ItemLoad(string mod, string itemId, ref RestCallback UCBX, string jsonString = "{}", string auth = "")
 ```
 
-## Rest - GetAuth
-This allows you to request a new AuthToken for a client this general should not be used. 
-```c
-	void UApi().Rest().GetAuth( string guid, string auth  = "")
-```
-
 ## Rest - QnA
 This is just something I'm playing with maybe helpfull will probably be moved to UApi() though
 ```c
