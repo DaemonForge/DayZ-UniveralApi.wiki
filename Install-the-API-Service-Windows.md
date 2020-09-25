@@ -3,7 +3,7 @@
 
 **2. Just keep everything default it should look something like the below image**
 
-     _b - When you get to the page that ask you to choose "custom" or "complete" choose "complete"_
+_When you get to the page that ask you to choose "custom" or "complete" choose "complete"_
 
 **3. Once installed Run the installer and follow the prompts keeping everything default**
 
