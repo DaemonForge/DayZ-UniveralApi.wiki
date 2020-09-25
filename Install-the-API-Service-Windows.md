@@ -55,3 +55,7 @@ _When you get to the page that ask you to choose "custom" or "complete" choose "
     "Error": "noauth"
 }
 ```
+
+***
+## (Install mod on all the Servers)[https://github.com/daemonforge/DayZ-UniveralApi/wiki/Set-up-the-mod-Each-Server]
+### (How to install  mod
