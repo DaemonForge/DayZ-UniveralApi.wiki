@@ -5,7 +5,7 @@
 with your details Copy this to each server profile
 ```javascript
 {
-	"ServerURL": "https://1.1.1.1/", //Replace with your API Server IP
+	"ServerURL": "https://1.1.1.1/", //Replace with your Server IP that the API is on, This can also be a DNS Name
 	"ServerID": "1",
 	"ServerAuth": "SERVERAUTH", //Replace with your SERVERAUTH TOKEN from the API Server
 	"QnAEnabled": 1
