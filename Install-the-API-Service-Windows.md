@@ -57,4 +57,4 @@ _When you get to the page that ask you to choose "custom" or "complete" choose "
 ```
 
 ***
-## [Install mod on all the Servers](https://github.com/daemonforge/DayZ-UniveralApi/wiki/Set-up-the-mod-Each-Server)
+## 4. [Install mod on all the Servers](https://github.com/daemonforge/DayZ-UniveralApi/wiki/Set-up-the-mod-Each-Server)
