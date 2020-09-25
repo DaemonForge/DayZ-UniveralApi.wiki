@@ -55,13 +55,20 @@ This allows you to load the player data from database, simple usage is `UApi().R
 	void UApi().Rest().PlayerLoad(string mod, string guid,  ref RestCallback UCBX, string jsonString = "{}",string auth = "")
 ```
 
+## Rest - GlobalsSave
+This is the allows you to save Global Mod data to the MongoDB backend Simple usage is `UApi().Rest().GlobalsSave(ModName, JSONString)`
 ```c
 	void UApi().Rest().GlobalsSave(string mod, string jsonString, ref RestCallback UCBX = NULL, string auth = "")
 ```
 
+## Rest - GlobalsLoad
+This allows you to load global data from database, simple usage is `UApi().Rest().GlobalsLoad( ModName,  ref ConfigHolderClass)` where your ConfigHolderClass extends RestCallback it is recommended on the server side to also pass the default config's json so that way if the Global doesn't exist it will create the default config for the player. See the (Sample config class)[https://github.com/daemonforge/DayZ-UniveralApi/wiki/Developer-Reference---Sample-Config]
 ```c
 	void UApi().Rest().GlobalsLoad(string mod, ref RestCallback UCBX, string jsonString = "{}", string auth = "")
 ```
+
+## Rest - Item(Object)
+Might change these to ObjectSave and ObjectLoad might make more sense
 
 ```c
         void UApi().Rest().ItemSave(string mod, string itemId, string jsonString, ref RestCallback UCBX = NULL, string auth = "")
@@ -71,12 +78,14 @@ This allows you to load the player data from database, simple usage is `UApi().R
 	void UApi().Rest().ItemLoad(string mod, string itemId, ref RestCallback UCBX, string jsonString = "{}", string auth = "")
 ```
 
+## Rest - GetAuth
+This allows you to request a new AuthToken for a client this general should not be used. 
 ```c
 	void UApi().Rest().GetAuth( string guid, string auth  = "")
 ```
 
-     
-	//This is just something I'm playing with maybe helpfull will probably be moved to UApi() though
+## Rest - QnA
+This is just something I'm playing with maybe helpfull will probably be moved to UApi() though
 ```c
 	void UApi().Rest().QnA(string question, bool alwaysAnswer = true, ref RestCallback UCBX = NULL, string jsonString = "{}", string auth = "")
 ```
