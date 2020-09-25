@@ -28,7 +28,7 @@ More documentation to come but this will allow more complex discord messages wit
 	void UApi().DiscordObject(string webhookUrl, UApiDiscordObject discordObject)
 ```
 # Rest
-This is my Rest Endpoint
+This is my Rest Class To make it easier to organize the calls.
 ```c
 	ref UniversalRest UApi().Rest()
 ```
