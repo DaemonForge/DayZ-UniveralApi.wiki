@@ -1,23 +1,21 @@
 # 1. Install MongoDB(Community Edition)
 **1. Download the community Edition [https://www.mongodb.com/try/download/community](https://www.mongodb.com/try/download/community)**
 
-**2. Just keep everything default it should look something like the below image**
-
-**3. Once installed Run the installer and follow the prompts keeping everything default**
+**2. Once downloaded Run the installer and follow the prompts keeping everything default**
 
 _When you get to the page that ask you to choose "custom" or "complete" choose "complete"_
 
-**4. a. Confirm the installation, by opening MongoDBCompass**
+**3. a. Confirm the installation, by opening MongoDBCompass**
 
 ![](https://images.dayzapi.dev/MongoDB/step4.PNG)
 
 
-**4. b. Click connect**
+**3. b. Leave the connection string black and Click "connect"**
 
 ![](https://images.dayzapi.dev/MongoDB/step5.PNG)
 
 
-**4. c. (if you don't get any errors you are good to move on to continue to installing the Web Service)**
+**3. c. (if you don't get any errors you are good to move on to continue to installing the Web Service)**
 
 
 ***
