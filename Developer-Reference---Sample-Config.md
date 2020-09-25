@@ -61,7 +61,6 @@ class SampleUApiConfig : UApiConfigBase {
 		
 			Save(); //Resave the upgrade Version Back to the server
 		}
-		*/
 	}
 	
 	
