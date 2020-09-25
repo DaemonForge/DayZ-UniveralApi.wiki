@@ -33,7 +33,7 @@ This is my Rest Class To make it easier to organize the calls.
 	ref UniversalRest UApi().Rest()
 ```
 ## Rest - Post 
-This is pretty much just a prepackaged function to make simple rest calls with JSON
+This is pretty much just a prepackaged function to make simple rest calls with JSON Header
 ```c
 	void UApi().Rest().Post(string url, string jsonString = "{}", ref RestCallback UCBX = NULL)
 ```
