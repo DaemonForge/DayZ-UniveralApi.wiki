@@ -1,4 +1,5 @@
-# This is a sample Config class for the API system of course this can be handled differently but this was the simplest way I could think of, an maybe the earliest to reproduce. 
+# This is a sample Config class
+This isn't the only way to do it but felt this might be the best way to help get modders started.
 ```c
 /*
 Sample Config Class
