@@ -17,13 +17,13 @@ _When you get to the page that ask you to choose "custom" or "complete" choose "
 ![](https://images.dayzapi.dev/MongoDB/step5.PNG)
 
 
-**4. c. (if you don't get any errors you are good to go)**
+**4. c. (if you don't get any errors you are good to move on to continue to installing the Web Service)**
 
 
 ***
 
 
-# 2. Install Webservice
+# 2. Install WebService
 **1. Download `dayzwebservice-win.exe` from latest windows release from [Releases](https://github.com/daemonforge/DayZ-UniveralApi/releases)**
 
 
