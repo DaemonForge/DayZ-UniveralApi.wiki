@@ -71,11 +71,11 @@ void UApi().Rest().GlobalsLoad(string mod, ref RestCallback UCBX, string jsonStr
 Might change these to ObjectSave and ObjectLoad might make more sense
 
 ```c
-void UApi().Rest().ItemSave(string mod, string itemId, string jsonString, ref RestCallback UCBX = NULL, string auth = "")
+void UApi().Rest().ObjectSave(string mod, string itemId, string jsonString, ref RestCallback UCBX = NULL, string auth = "")
 ```
 
 ```c
-void UApi().Rest().ItemLoad(string mod, string itemId, ref RestCallback UCBX, string jsonString = "{}", string auth = "")
+void UApi().Rest().ObjectLoad(string mod, string itemId, ref RestCallback UCBX, string jsonString = "{}", string auth = "")
 ```
 
 ## Rest - QnA
