@@ -27,6 +27,13 @@ More documentation to come but this will allow more complex discord messages wit
 ```c
 void UApi().DiscordObject(string webhookUrl, UApiDiscordObject discordObject)
 ```
+
+## Rest - QnA
+This is just something I'm playing with maybe helpfull
+```c
+void UApi().QnA(string question, bool alwaysAnswer = true, ref RestCallback UCBX = NULL, string jsonString = "{}", string auth = "")
+```
+
 # Rest
 This is my Rest Class To make it easier to organize the calls.
 ```c
@@ -76,10 +83,4 @@ void UApi().Rest().ObjectSave(string mod, string itemId, string jsonString, ref 
 
 ```c
 void UApi().Rest().ObjectLoad(string mod, string itemId, ref RestCallback UCBX, string jsonString = "{}", string auth = "")
-```
-
-## Rest - QnA
-This is just something I'm playing with maybe helpfull will probably be moved to UApi() though
-```c
-void UApi().Rest().QnA(string question, bool alwaysAnswer = true, ref RestCallback UCBX = NULL, string jsonString = "{}", string auth = "")
 ```
