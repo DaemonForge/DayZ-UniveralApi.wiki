@@ -7,6 +7,7 @@ You can use The Non-Sucking Service Manager also known as NSSM to keep the Dayz 
 **3. Run NSSM via the command line with the command `nssm.exe  install UniversalApi`**
 
 **4. Configure the path to match where you copied the `DayZWebservice-win.exe` to**
+![](https://images.dayzapi.dev/MongoDB/nssmscreen.PNG)
 
 **5. Click Install Service**
 
