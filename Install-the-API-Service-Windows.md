@@ -1,4 +1,7 @@
 # 1. Install MongoDB(Community Edition)
+Optionally you can sign up for a database from [Mongodb Atlas](https://www.mongodb.com/cloud/atlas) you will need to the white list the IP addresses of the server running the API service and then update the config.json after the API is installed with the connection URL, The free tier is only recommended for smaller communities as it has a limit of 500 connections, limited speeds. (Yes you can run the Api on each server and then connect them to the same database to load balance the API service out)
+
+
 **1. Download the community Edition [https://www.mongodb.com/try/download/community](https://www.mongodb.com/try/download/community)**
 
 **2. Once downloaded Run the installer and follow the prompts keeping everything default**
