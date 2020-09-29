@@ -8,7 +8,7 @@ You can use The Non-Sucking Service Manager also known as NSSM to keep the Dayz 
 
 **4. Configure the path to match where you copied the `DayZWebservice-win.exe` to**
 
-**5. Click Install Service
+**5. Click Install Service**
 
 **6. Open your Windows Services (Search "Services" in Windows Start menu)**
 
