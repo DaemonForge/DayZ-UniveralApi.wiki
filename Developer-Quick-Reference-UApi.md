@@ -28,8 +28,8 @@ More documentation to come but this will allow more complex discord messages wit
 void UApi().DiscordObject(string webhookUrl, UApiDiscordObject discordObject)
 ```
 
-## Rest - QnA
-This is just something I'm playing with maybe helpfull
+## QnA
+This is just something I'm playing with maybe helpful this must be set up on the API Server with qnamaker.ai
 ```c
 void UApi().QnA(string question, bool alwaysAnswer = true, ref RestCallback UCBX = NULL, string jsonString = "{}")
 ```
