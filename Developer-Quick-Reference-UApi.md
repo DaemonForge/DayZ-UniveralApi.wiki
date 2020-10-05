@@ -12,7 +12,7 @@ void UApi().Rest().GlobalsSave(string mod, string jsonString, ref RestCallback U
 ```
 
 ### Rest - GlobalsLoad
-This allows you to load global data from database, simple usage is `UApi().Rest().GlobalsLoad( ModName,  ref ConfigHolderClass)` where your ConfigHolderClass extends RestCallback it is recommended on the server side to also pass the default config's json so that way if the Global doesn't exist it will create the default config for the player. See the (Sample config class)[https://github.com/daemonforge/DayZ-UniveralApi/wiki/Developer-Reference---Sample-Config]
+This allows you to load global data from database, simple usage is `UApi().Rest().GlobalsLoad( ModName,  ref ConfigHolderClass)` where your ConfigHolderClass extends RestCallback it is recommended on the server side to also pass the default config's json so that way if the Global doesn't exist it will create the default config for the player. See the [Sample Config Wiki Page](https://github.com/daemonforge/DayZ-UniveralApi/wiki/Developer-Reference-Sample-Config)
 ```c
 void UApi().Rest().GlobalsLoad(string mod, ref RestCallback UCBX, string jsonString = "{}")
 ```
