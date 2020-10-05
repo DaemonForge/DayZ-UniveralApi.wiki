@@ -78,7 +78,7 @@ _(Scroll up if you need instruction on how to set up a Linux server_
 2. `cd /var/opt/DayZWebApi`
 3. `sudo wget https://github.com/daemonforge/DayZ-UniveralApi/releases/download/0.6-Linux/dayzwebservice-linux`
 4. `sudo chmod +x dayzwebservice-linux`
-5. `sudo nano /etc/systemd/system/DayZWebService.service`
+5. `sudo nano /etc/systemd/system/DayZWebService.service` copy and paste the below into the terminal then `ctr - x`
 ```
 [Unit]
 Description=DayZ Webservice
