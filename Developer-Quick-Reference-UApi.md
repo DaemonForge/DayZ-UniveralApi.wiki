@@ -16,6 +16,19 @@ This allows you to load global data from database, simple usage is `UApi().Rest(
 ```c
 void UApi().Rest().GlobalsLoad(string mod, ref RestCallback UCBX, string jsonString = "{}")
 ```
+
+### Rest - GlobalTransaction
+This allows you to increment an element within the database safely without having to worry about if another server or instance of the object will override your value.
+```c
+void UApi().Rest().GlobalsTransaction(string mod, string element, float value = 1, ref RestCallback UCBX = NULL)
+```
+
+### Rest - GlobalsUpdate
+This allows you to update an element with a new value without having to worry about override other changes other servers or instances might be making as a similar time.
+```c
+void UApi().Rest().GlobalsUpdate(string mod, string guid, string element, string value, ref RestCallback UCBX = NULL)
+```
+
 ## Players Data
 ### Rest - PlayerSave
 This is the allows you to save player data to the MongoDB backend Simple usage is `UApi().Rest().PlayerSave(ModName, GUID, JSONString)`
