@@ -49,6 +49,7 @@ void UApi().Rest().PlayerQuery(string mod, UApiQueryObject query, ref RestCallba
 ```
 
 ### Rest PlayerTransaction
+This allows you to increment an element within the database safely without having to worry about if another server or instance of the object will override your value.
 ```c
 void UApi().Rest().PlayerTransaction(string mod, string guid, string element, float value = 1, ref RestCallback UCBX = NULL)
 ```
@@ -78,7 +79,7 @@ This allows you to query Object Data, See the [Query wiki page](https://github.c
 void UApi().Rest().ObjectQuery(string mod, UApiQueryObject query, ref RestCallback UCBX)
 ```
 ### Rest - ObjectTransaction
-
+This allows you to increment an element within the database safely without having to worry about if another server or instance of the object will override your value.
 ```c
 void UApi().Rest().ObjectTransaction(string mod, string objectId, string element, float value = 1, ref RestCallback UCBX = NULL) 
 ```
