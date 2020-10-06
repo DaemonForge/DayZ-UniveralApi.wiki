@@ -48,6 +48,16 @@ This Lets you query the Player Data See the [Query wiki page](https://github.com
 void UApi().Rest().PlayerQuery(string mod, UApiQueryObject query, ref RestCallback UCBX)
 ```
 
+### Rest PlayerTransaction
+```c
+void UApi().Rest().PlayerTransaction(string mod, string guid, string element, float value = 1, ref RestCallback UCBX = NULL)
+```
+
+### Rest PlayerUpdate
+```c
+void UApi().Rest().PlayerUpdate(string mod, string guid, string element, string value, ref RestCallback UCBX = NULL)
+```
+
 ## Objects
 
 ### Rest - ObjectSave
@@ -67,7 +77,16 @@ This allows you to query Object Data, See the [Query wiki page](https://github.c
 ```c
 void UApi().Rest().ObjectQuery(string mod, UApiQueryObject query, ref RestCallback UCBX)
 ```
+### Rest - ObjectTransaction
 
+```c
+void UApi().Rest().ObjectTransaction(string mod, string objectId, string element, float value = 1, ref RestCallback UCBX = NULL) 
+```
+### Rest ObjectUpdate
+
+```c
+void UApi().Rest().ObjectUpdate(string mod, string guid, string element, string value, ref RestCallback UCBX = NULL)
+```
 # Discord Functions
 
 ## DiscordMessage
