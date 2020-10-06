@@ -18,7 +18,7 @@ void UApi().Rest().GlobalsLoad(string mod, ref RestCallback UCBX, string jsonStr
 ```
 
 ### Rest - GlobalTransaction
-This allows you to increment an element within the database safely without having to worry about if another server or instance of the object will override your value.
+This allows you to increment an element within the database safely without having to worry about if another server or instance of the object will override your value. This will also return the new value total value back to you.
 ```c
 void UApi().Rest().GlobalsTransaction(string mod, string element, float value = 1, ref RestCallback UCBX = NULL)
 ```
