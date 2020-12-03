@@ -15,27 +15,29 @@ If you are using Vultr See the steps below on how to buy a VPS from Vultr If you
 * If you already have access to the server via SSH skip to [Setting up continued](#Setting-up-continued)
 * If you already know how to set up a Linux server just skip down to Installing MongoDB
 
-1. `nano /etc/ssh/sshd_conf`
+1. Add a user this way its harder for people to hack inrun `adduser dayz` a
+
+and enter a secure password
+
+2. run `adduser dayz sudo` 
+
+Disable root from logging in
+3. `nano /etc/ssh/sshd_conf`
 
 edit `PermitRootLogin` to be `no`
 ```
 PermitRootLogin no 
 ```
 
-2. Allow `PasswordAuthentication`
+4. Allow `PasswordAuthentication`
 
 (add / Uncomment)
 ```
 PasswordAuthentication yes
 ```
 
-3. run `service shhd restart`
+5. run `service shhd restart`
 
-4. run `adduser dayz`
-
-and enter a secure password
-
-5. run `adduser dayz sudo` 
 
 ### Setting up continued
 Connect to the server via putty [Putty Download](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
