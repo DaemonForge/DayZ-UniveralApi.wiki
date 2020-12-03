@@ -22,7 +22,7 @@ and enter a secure password
 2. run `adduser dayz sudo` 
 
 Disable root from logging in
-3. `nano /etc/ssh/sshd_conf`
+3. `nano /etc/ssh/sshd_config`
 
 edit `PermitRootLogin` to be `no`
 ```
