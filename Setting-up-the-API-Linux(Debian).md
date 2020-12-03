@@ -29,13 +29,6 @@ edit `PermitRootLogin` to be `no`
 PermitRootLogin no 
 ```
 
-4. Allow `PasswordAuthentication`
-
-(add / Uncomment)
-```
-PasswordAuthentication yes
-```
-
 5. run `service shhd restart`
 
 
