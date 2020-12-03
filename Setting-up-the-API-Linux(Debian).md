@@ -29,7 +29,7 @@ edit `PermitRootLogin` to be `no`
 PermitRootLogin no 
 ```
 
-5. run `service shhd restart`
+5. run `service sshd restart`
 
 
 ### Setting up continued
