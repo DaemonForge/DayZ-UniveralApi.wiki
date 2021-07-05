@@ -4,11 +4,13 @@ UApi().DS().
 ```
 
 ```c
-    static string Link(string PlainId = "") //returns a link for users to sign up
+//returns a link for users to sign up
+    static string Link(string PlainId = "") 
 ```
 
 ```c
-    int CheckDiscord(string PlainId, Class instance, string function,  string baseUrl = "") //Function that doesn't need auth so you can check on loading screen before config would require the base url to be hardcoded though
+//Function that doesn't need auth so you can check on loading screen before config would require the base url to be hardcoded though
+    int CheckDiscord(string PlainId, Class instance, string function,  string baseUrl = "") 
 ```
 
 ```c
@@ -41,9 +43,11 @@ UApi().DS().
 ```
 
 ```c
-    int ChannelSendEmbed(string id, UApiDiscordEmbed message, Class instance = NULL, string function = "") //Respects the connected users permissions client side
+    int ChannelSendEmbed(string id, UApiDiscordEmbed message, Class instance = NULL, string function = "") 
+//Respects the connected users permissions client side
 ```
 
 ```c
-    int ChannelMessages(string id,  Class instance, string function, ref UApiDiscordChannelFilter filter = NULL) //Respects the connected users permissions client side
+    int ChannelMessages(string id,  Class instance, string function, ref UApiDiscordChannelFilter filter = NULL) 
+//Respects the connected users permissions client side
 ```
