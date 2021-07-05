@@ -1,4 +1,47 @@
+Some basic documentation for the current  Updated features.
+```c
+//Client side is read only serverside for read and write
+UApi().db(PLAYER_DB).   //Client Side reads to only their own GUID
+UApi().db(OBJECT_DB).    //Client Side reads to all data
+```
 
+```c
+//Save data to the database
+int Save(string mod, string oid, string jsonString, Class instance = NULL, string function = "")
+```
+
+
+```c
+//Can pass default in the jsonString to have the data set the data to that value if it doesn't exsit
+int Load(string mod, string oid, Class instance, string function, string jsonString = "{}") 
+```
+
+
+```c
+// Mongo DB Queries including sub object array search is possible 
+int Query(string mod, UApiQueryObject query, Class instance, string function)
+```
+
+
+```c
+// Dot Notation for elements aka to update something else you can do "something.somethingelse" as the element
+//{ something: {
+//    somethingelse: 1 }
+//} 
+int Transaction(string mod, string oid, string element, float value = 1, Class instance = NULL, string function = "")
+```
+
+```c
+int Update(string mod, string oid, string element, string value, string operation = "set", Class instance = NULL, string function = "")
+//Valid update Opertation 
+// `set` to set the value of an element
+// `pull` to pull a value out of an array
+// `push` to push a value into an array
+// `pullAll` to empty an array
+// `unset` to remove an element from the database
+// `mul` to mulitply an element by the value in the database
+// `rename` to rename an element in the database
+```
 
 
 ## Call Back Function
