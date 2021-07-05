@@ -39,7 +39,8 @@ UApi().DS().
 ```
 
 ```c
-    int ChannelSend(string id, string message, Class instance = NULL, string function = "") //Respects the connected users permissions client side
+    int ChannelSend(string id, string message, Class instance = NULL, string function = "") 
+//Respects the connected users permissions client side
 ```
 
 ```c
