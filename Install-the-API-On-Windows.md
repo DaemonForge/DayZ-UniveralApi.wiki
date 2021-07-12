@@ -27,8 +27,7 @@ _When you get to the page that ask you to choose "custom" or "complete" choose "
 There are two options for installing the Web Service the preferred option is to use the Desktop Installer which install a tiny application on the server which acts as the Web Server and UApi Manager providing tools to edit and maintain the Universal API set up, it also includes an Updater Built in to help ensure that your always up to date. The second option is the older option that I am maintaining which is installed as a windows service this is useful if you want it to be as lightweight as possible but doesn't include any management tools or Auto Updates so you will need to make sure you check for new versions regularly.
 
 ## A. Installing Desktop Manager
-First and formorth this is the easiest way to use the Universal API You can see the YouTube Tutorial Here
-[YouTube Tutorial](https://www.youtube.com/watch?v=oMq3TIYuZXo)
+First and formorth this is the easiest way to use the Universal API You can see the [YouTube Tutorial Here](https://www.youtube.com/watch?v=oMq3TIYuZXo)
 
 **1. Make sure MongoDB is Installed See Above**
 
