@@ -40,7 +40,7 @@ First and formorth this is the easiest way to use the Universal API You can see 
 
 **5. Follow [These Steps for Each DayZ Server](https://github.com/daemonforge/DayZ-UniveralApi/wiki/Set-up-the-mod-Each-Server)**
 
-**6. Open the Windows Server [Firewall](https://github.com/daemonforge/DayZ-UniveralApi/wiki/How-to-Open-Firewall-port-443)**
+**6. Open port 443 on the Windows Server Firewall [Click Here for a tutorial](https://github.com/daemonforge/DayZ-UniveralApi/wiki/How-to-Open-Firewall-port-443)**
 
 
 
