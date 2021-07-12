@@ -21,10 +21,31 @@ _When you get to the page that ask you to choose "custom" or "complete" choose "
 **3. c. (if you don't get any errors you are good to move on to continue to installing the Web Service)**
 
 
-***
+
+# 2. Installing API Service Windows
+
+There are two options for installing the Web Service the preferred option is to use the Desktop Installer which install a tiny application on the server which acts as the Web Server and UApi Manager providing tools to edit and maintain the Universal API set up, it also includes an Updater Built in to help ensure that your always up to date. The second option is the older option that I am maintaining which is installed as a windows service this is useful if you want it to be as lightweight as possible but doesn't include any management tools or Auto Updates so you will need to make sure you check for new versions regularly.
 
 
-# 2. Install WebService
+## A. Installing Desktop Manager
+First and formorth this is the easiest way to use the Universal API You can see the YouTube Tutorial Here
+[YouTube Tutorial](https://www.youtube.com/watch?v=oMq3TIYuZXo)
+
+**1. Make sure MongoDB is Installed See Above
+
+**2. Download the latest copy of `UApiWebServiceInstaller.exe` [Here](https://hazel.daemonforge.dev/) or [Here](https://github.com/daemonforge/DayZ-UniveralApi/releases)
+
+**3. Run `UApiWebServiceInstaller.exe` and wait for it to installation to complete
+
+**4. Check the About/Status Page to make sure everything is online
+
+**5. Follow [These Steps for Each DayZ Server](https://github.com/daemonforge/DayZ-UniveralApi/wiki/Set-up-the-mod-Each-Server)
+
+**6. Open the Windows Server 
+
+
+
+## B. Install As a Service
 **1. Download `dayzwebservice-win.exe` from latest windows release from [Releases](https://github.com/daemonforge/DayZ-UniveralApi/releases)**
 
 
