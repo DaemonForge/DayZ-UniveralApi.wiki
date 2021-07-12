@@ -26,7 +26,6 @@ _When you get to the page that ask you to choose "custom" or "complete" choose "
 
 There are two options for installing the Web Service the preferred option is to use the Desktop Installer which install a tiny application on the server which acts as the Web Server and UApi Manager providing tools to edit and maintain the Universal API set up, it also includes an Updater Built in to help ensure that your always up to date. The second option is the older option that I am maintaining which is installed as a windows service this is useful if you want it to be as lightweight as possible but doesn't include any management tools or Auto Updates so you will need to make sure you check for new versions regularly.
 
-
 ## A. Installing Desktop Manager
 First and formorth this is the easiest way to use the Universal API You can see the YouTube Tutorial Here
 [YouTube Tutorial](https://www.youtube.com/watch?v=oMq3TIYuZXo)
@@ -41,10 +40,11 @@ First and formorth this is the easiest way to use the Universal API You can see 
 
 **5. Follow [These Steps for Each DayZ Server](https://github.com/daemonforge/DayZ-UniveralApi/wiki/Set-up-the-mod-Each-Server)**
 
-**6. Open the Windows Server**
+**6. Open the Windows Server [Firewall](https://github.com/daemonforge/DayZ-UniveralApi/wiki/How-to-Open-Firewall-port-443)**
 
 
 
+## OR
 ## B. Install As a Service
 **1. Download `dayzwebservice-win.exe` from latest windows release from [Releases](https://github.com/daemonforge/DayZ-UniveralApi/releases)**
 
