@@ -14,4 +14,4 @@ with your details Copy this to each server profile
 }
 ```
 
-* Remember to delete the comments from the 
+* Remember to delete the comments from the file *
