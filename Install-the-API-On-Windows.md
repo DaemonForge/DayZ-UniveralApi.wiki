@@ -31,17 +31,17 @@ There are two options for installing the Web Service the preferred option is to 
 First and formorth this is the easiest way to use the Universal API You can see the YouTube Tutorial Here
 [YouTube Tutorial](https://www.youtube.com/watch?v=oMq3TIYuZXo)
 
-**1. Make sure MongoDB is Installed See Above
+**1. Make sure MongoDB is Installed See Above**
 
-**2. Download the latest copy of `UApiWebServiceInstaller.exe` [Here](https://hazel.daemonforge.dev/) or [Here](https://github.com/daemonforge/DayZ-UniveralApi/releases)
+**2. Download the latest copy of `UApiWebServiceInstaller.exe` [Here](https://hazel.daemonforge.dev/) or [Here](https://github.com/daemonforge/DayZ-UniveralApi/releases)**
 
-**3. Run `UApiWebServiceInstaller.exe` and wait for it to installation to complete
+**3. Run `UApiWebServiceInstaller.exe` and wait for it to installation to complete**
 
-**4. Check the About/Status Page to make sure everything is online
+**4. Check the About/Status Page to make sure everything is online**
 
-**5. Follow [These Steps for Each DayZ Server](https://github.com/daemonforge/DayZ-UniveralApi/wiki/Set-up-the-mod-Each-Server)
+**5. Follow [These Steps for Each DayZ Server](https://github.com/daemonforge/DayZ-UniveralApi/wiki/Set-up-the-mod-Each-Server)**
 
-**6. Open the Windows Server 
+**6. Open the Windows Server**
 
 
 
