@@ -1,4 +1,4 @@
-## Using templated Class API
+## Using Templated Class DB Handler
 
 ```c
 class UApiDBHandler<Class T> extends UApiDBHandlerBase
