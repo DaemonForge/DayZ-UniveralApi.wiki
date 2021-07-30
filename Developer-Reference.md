@@ -42,7 +42,7 @@ protected void CBMyCallBackFunction(int cid, int status, string guid, string dat
    if ( status == UAPI_SUCCESS ){
       //Do something with data you use 
       autoptr myClass obj;
-      if (UApiJSONHandler<myClass>.GetString(obj, data)){
+      if (UApiJSONHandler<myClass>.FromString(data, obj)){
          
       }
    }
