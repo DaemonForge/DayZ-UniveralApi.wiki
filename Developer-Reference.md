@@ -1,6 +1,6 @@
 ## Using templated Class API
 
-```c
+```cpp
 /* 
 	static autoptr UApiDBHandler<myClass> m_MyModHandler = new UApiDBHandler<myClass>("MyMod", PLAYER_DB); //PLAYER_DB or OBJECT_DB
 	
@@ -10,6 +10,10 @@
 	All functions return a int matching the call back function id which can be used to cancel the call back using UApi().RequestCallCancel(callId) to stop the call back function from running this is useful as call backs on NULL objects can cause access violations so make sure you track and cancel call backs on object destruction  
 */
 class UApiDBHandler<Class T> extends UApiDBHandlerBase
+```
+
+## Loading And Saving Data
+```cpp
 	//Load and Save
 	/*
 	CALLBACK FUNCTION EXAMPLE
@@ -38,9 +42,10 @@ class UApiDBHandler<Class T> extends UApiDBHandlerBase
 		}
 	*/
 	int LoadJson(string oid, Class cbInstance, string cbFunction, string defaultJson = "{}")
+```
 
-	
-	int Increment(string oid, string element, float value = 1)
+## Transactions
+```cpp	
 	
 	//Transactions
 	/*
@@ -50,7 +55,10 @@ class UApiDBHandler<Class T> extends UApiDBHandlerBase
 	*/
 	int Transaction(string oid, string element, float value)	
 	int Transaction(string oid, string element, float value, Class cbInstance, string cbFunction) //Return's type UApiTransactionResponse
-	
+```	
+
+## Update Fucntions
+```cpp
 	//Update
 	/*
 	Updates a sub value inside the object in the database, can also use other operations
@@ -63,7 +71,10 @@ class UApiDBHandler<Class T> extends UApiDBHandlerBase
 	int Update(string oid, string element, string value, string operation = UpdateOpts.SET)
 	
 	int Update(string oid, string element, string value, string operation, Class cbInstance, string cbFunction) //Return's Type UApiUpdateResponse
-	
+```
+
+## Queries
+```cpp
 	
 	//Query Will return a UApiQueryResult with your Class Callback function for this would be
 	/*
