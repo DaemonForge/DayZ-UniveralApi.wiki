@@ -22,11 +22,11 @@ class UApiDBHandler<Class T> extends UApiDBHandlerBase
 			//Do something with data
 		}
 	}*/
-	int Save(string oid, Class object)
-	int Save(string oid, Class object, Class cbInstance, string cbFunction)
+	int Save(string oid, Class object){}
+	int Save(string oid, Class object, Class cbInstance, string cbFunction){}
 	
-	int Load(string oid, Class cbInstance, string cbFunction, string defaultJson = "{}")
-	int Load(string oid, Class cbInstance, string cbFunction, Class defaultObject)
+	int Load(string oid, Class cbInstance, string cbFunction, string defaultJson = "{}"){}
+	int Load(string oid, Class cbInstance, string cbFunction, Class defaultObject){}
 	
 	//LoadJson Returns string instead of object
 	/*
@@ -41,7 +41,7 @@ class UApiDBHandler<Class T> extends UApiDBHandlerBase
 			}
 		}
 	*/
-	int LoadJson(string oid, Class cbInstance, string cbFunction, string defaultJson = "{}")
+	int LoadJson(string oid, Class cbInstance, string cbFunction, string defaultJson = "{}"){}
 ```
 
 ## Transactions
@@ -53,8 +53,8 @@ class UApiDBHandler<Class T> extends UApiDBHandlerBase
 	Sub objects can be used with dot notation aka MySubObject.SubObjectVar
 	Will return status of UAPI_SUCCESS if operations was successful
 	*/
-	int Transaction(string oid, string element, float value)	
-	int Transaction(string oid, string element, float value, Class cbInstance, string cbFunction) //Return's type UApiTransactionResponse
+	int Transaction(string oid, string element, float value){}
+	int Transaction(string oid, string element, float value, Class cbInstance, string cbFunction){} //Return's type UApiTransactionResponse
 ```	
 
 ## Update Fucntions
@@ -68,9 +68,9 @@ class UApiDBHandler<Class T> extends UApiDBHandlerBase
 	Sub objects can be used with dot notation aka MySubObject.SubObjectVar
 	will return status of UAPI_SUCCESS if operations was successful
 	*/
-	int Update(string oid, string element, string value, string operation = UpdateOpts.SET)
+	int Update(string oid, string element, string value, string operation = UpdateOpts.SET){}
 	
-	int Update(string oid, string element, string value, string operation, Class cbInstance, string cbFunction) //Return's Type UApiUpdateResponse
+	int Update(string oid, string element, string value, string operation, Class cbInstance, string cbFunction){} //Return's Type UApiUpdateResponse
 ```
 
 ## Queries
@@ -94,10 +94,8 @@ class UApiDBHandler<Class T> extends UApiDBHandlerBase
 	Query Example "{ \"MySubObject.SubVar\": 3 }" would return all objects that have a SubVar = 3 inside a sub object this also works if the sub object was an array
 	
 	*/
-	int Query(UApiQueryBase query, Class cbInstance, string cbFunction) {
-	}
-	int Query(string query, Class cbInstance, string cbFunction) {
-	}
+	int Query(UApiQueryBase query, Class cbInstance, string cbFunction){}
+	int Query(string query, Class cbInstance, string cbFunction){}
 }
 ```
 
