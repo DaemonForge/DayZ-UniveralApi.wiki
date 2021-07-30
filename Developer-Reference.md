@@ -92,6 +92,7 @@ protected void CBMyCallBackFunction(int cid, int status, string guid, UApiUpdate
 
 # Queries
 Queries allow you to search the database for you objects and return them in an array.
+Uses MongoDB Queries https://docs.mongodb.com/manual/tutorial/query-documents/
 - Query Example `"{ \"MyVar\": 3 }"` would return all objects that have MyVar = 3
 - Query Example `"{ \"MyVar\": { \"$gte\": 5} }"` would return all objects that have MyVar = 5 or higher
 - Query Example `"{ \"MyTStrringArray\": "somevalue" }"` would return all objects that have a value of 'somevalue' inside the array
