@@ -1,102 +1,110 @@
 ## Using templated Class API
 
-```cpp
-/* 
-	static autoptr UApiDBHandler<myClass> m_MyModHandler = new UApiDBHandler<myClass>("MyMod", PLAYER_DB); //PLAYER_DB or OBJECT_DB
-	
-	m_MyModHandler.Save("GUID", myObject); //returns Call ID
-	m_MyModHandler.Load("GUID", player, "CBMyCallBackFunction"); 
-	
-	All functions return a int matching the call back function id which can be used to cancel the call back using UApi().RequestCallCancel(callId) to stop the call back function from running this is useful as call backs on NULL objects can cause access violations so make sure you track and cancel call backs on object destruction  
-*/
+```c
 class UApiDBHandler<Class T> extends UApiDBHandlerBase
 ```
 
-## Loading And Saving Data
 ```cpp
-	//Load and Save
-	/*
-	CALLBACK FUNCTION EXAMPLE
-	protected void CBMyCallBackFunction(int cid, int status, string guid, myClass data) {
-		if ( status == UAPI_SUCCESS ){
-			//Do something with data
-		}
-	}*/
-	int Save(string oid, Class object){}
-	int Save(string oid, Class object, Class cbInstance, string cbFunction){}
-	
-	int Load(string oid, Class cbInstance, string cbFunction, string defaultJson = "{}"){}
-	int Load(string oid, Class cbInstance, string cbFunction, Class defaultObject){}
-	
-	//LoadJson Returns string instead of object
-	/*
-		CALLBACK FUNCTION EXAMPLE
-		protected void CBMyCallBackFunction(int cid, int status, string guid, string data) {
-			if ( status == UAPI_SUCCESS ){
-				//Do something with data you use 
-				autoptr myClass obj;
-				if (UApiJSONHandler<myClass>.GetString(obj, data)){
-					
-				}
-			}
-		}
-	*/
-	int LoadJson(string oid, Class cbInstance, string cbFunction, string defaultJson = "{}"){}
+   static autoptr UApiDBHandler<myClass> m_MyModHandler = new UApiDBHandler<myClass>("MyMod", PLAYER_DB); //PLAYER_DB or OBJECT_DB
+   
+   m_MyModHandler.Save("GUID", myObject); //returns Call ID
+   m_MyModHandler.Load("GUID", player, "CBMyCallBackFunction"); 
 ```
+***All functions return a int matching the call back function id which can be used to cancel the call back using UApi().RequestCallCancel(callId) to stop the call back function from running this is useful as call backs on NULL objects can cause access violations so make sure you track and cancel call backs on object destruction***
 
-## Transactions
-```cpp	
-	
-	//Transactions
-	/*
-	Updates a sub value inside the object in the database then returns the new value only works with floats or ints
-	Sub objects can be used with dot notation aka MySubObject.SubObjectVar
-	Will return status of UAPI_SUCCESS if operations was successful
-	*/
-	int Transaction(string oid, string element, float value){}
-	int Transaction(string oid, string element, float value, Class cbInstance, string cbFunction){} //Return's type UApiTransactionResponse
-```	
-
-## Update Fucntions
+# Loading And Saving Data
 ```cpp
-	//Update
-	/*
-	Updates a sub value inside the object in the database, can also use other operations
-	https://github.com/daemonforge/DayZ-UniveralApi/blob/master/_UniversalApi/scripts/1_Core/Constants.c#L30
-	Values can be in JSON format to update or push elements into arrays
-	
-	Sub objects can be used with dot notation aka MySubObject.SubObjectVar
-	will return status of UAPI_SUCCESS if operations was successful
-	*/
-	int Update(string oid, string element, string value, string operation = UpdateOpts.SET){}
-	int Update(string oid, string element, string value, string operation, Class cbInstance, string cbFunction){} //Return's Type UApiUpdateResponse
+int Save(string oid, Class object){}
+int Save(string oid, Class object, Class cbInstance, string cbFunction){}
+
+int Load(string oid, Class cbInstance, string cbFunction, string defaultJson = "{}"){}
+int Load(string oid, Class cbInstance, string cbFunction, Class defaultObject){}
 ```
-
-## Queries
+### Load and Save Callback function
 ```cpp
-	
-	//Query Will return a UApiQueryResult with your Class Callback function for this would be
-	/*
-	
-	//CALLBACK FUNCTION EXAMPLE
-	protected void MyCallBackFunction(int cid, int status, string guid, UApiQueryResult<myClass> data) {
-		if ( status == UAPI_SUCCESS ){
-			//Do something with data
-			array<autoptr myClass> results = data.GetResults();
-		} else if (status == UAPI_EMPTY){ // no results
-		}
-	}
-	
-	Query Example "{ \"MyVar\": 3 }" would return all objects that have MyVar = 3
-	Query Example "{ \"MyVar\": { \"$gte\": 5} }" would return all objects that have MyVar = 5 or higher
-	Query Example "{ \"MyTStrringArray\": "somevalue" }" would return all objects that have a value of 'somevalue' inside the array
-	Query Example "{ \"MySubObject.SubVar\": 3 }" would return all objects that have a SubVar = 3 inside a sub object this also works if the sub object was an array
-	
-	*/
-	int Query(UApiQueryBase query, Class cbInstance, string cbFunction){}
-	int Query(string query, Class cbInstance, string cbFunction){}
+protected void CBMyCallBackFunction(int cid, int status, string guid, myClass data) {
+   if ( status == UAPI_SUCCESS ){
+      //Do something with data
+   }
 }
 ```
+## Load Json
+Allows you to get just the json string instead of the object incase you want a bit more control on loading
+```cpp
+int LoadJson(string oid, Class cbInstance, string cbFunction, string defaultJson = "{}"){}
+```
+### Load Json Callback Function
+```cpp
+protected void CBMyCallBackFunction(int cid, int status, string guid, string data) {
+   if ( status == UAPI_SUCCESS ){
+      //Do something with data you use 
+      autoptr myClass obj;
+      if (UApiJSONHandler<myClass>.GetString(obj, data)){
+         
+      }
+   }
+}
+```
+
+# Transactions
+Updates a sub value inside the object in the database then returns the new value only works with floats or ints
+Sub objects can be used with dot notation aka MySubObject.SubObjectVar
+Will return status of UAPI_SUCCESS if operations was successful
+```cpp
+int Transaction(string oid, string element, float value){}
+int Transaction(string oid, string element, float value, Class cbInstance, string cbFunction){} //Return's type UApiTransactionResponse
+```
+### Transactions Call back function
+```cpp
+protected void CBMyCallBackFunction(int cid, int status, string guid, UApiTransactionResponse data) {
+   if ( status == UAPI_SUCCESS ){
+      //Value Updated Successfully
+      float newValue = data.Value;
+   }
+}
+```
+
+# Update Functions
+Updates a sub value inside the object in the database, can also use other operations
+https://github.com/daemonforge/DayZ-UniveralApi/blob/master/_UniversalApi/scripts/1_Core/Constants.c#L30
+Values can be in JSON format to update or push elements into arrays
+   
+Sub objects can be used with dot notation aka `MySubObject.SubObjectVar`
+will return status of `UAPI_SUCCESS` if operations was successful
+```cpp
+int Update(string oid, string element, string value, string operation = UpdateOpts.SET){}
+int Update(string oid, string element, string value, string operation, Class cbInstance, string cbFunction){} //Return's Type UApiUpdateResponse
+```
+### Update  Call back function
+```cpp
+protected void CBMyCallBackFunction(int cid, int status, string guid, UApiUpdateResponse data) {
+   if ( status == UAPI_SUCCESS ){
+      //Value Updated Successfully
+   }
+}
+```
+
+# Queries
+Queries allow you to search the database for you objects and return them in an array.
+- Query Example `"{ \"MyVar\": 3 }"` would return all objects that have MyVar = 3
+- Query Example `"{ \"MyVar\": { \"$gte\": 5} }"` would return all objects that have MyVar = 5 or higher
+- Query Example `"{ \"MyTStrringArray\": "somevalue" }"` would return all objects that have a value of 'somevalue' inside the array
+- Query Example `"{ \"MySubObject.SubVar\": 3 }"` would return all objects that have a SubVar = 3 inside a sub object this also works if the sub object was an array
+```cpp
+int Query(UApiQueryBase query, Class cbInstance, string cbFunction){}
+int Query(string query, Class cbInstance, string cbFunction){}
+```
+### Call Back Function
+```cpp
+protected void MyCallBackFunction(int cid, int status, string guid, UApiQueryResult<myClass> data) {
+   if ( status == UAPI_SUCCESS ){
+      //Do something with data
+      array<autoptr myClass> results = data.GetResults();
+   } else if (status == UAPI_EMPTY){ // no results
+  }
+}
+```
+
 
 
 ## Using the raw json api
@@ -155,25 +163,25 @@ oid - is the Object ID or Player GUID of the requested player or object or in so
 data - is the data in a string format
 */
 void CallbackFunction(int cid, int status, string oid, string data){
-	if (status == UAPI_SUCCESS){
-		YourClassName dataload;
-		if (UApiJSONHandler<YourClassName>.FromString(data, dataload)){
-			//Do you thing
-		} else {
-			Error("Failed to convert data to object");
-		}
-	} else if (status == UAPI_EMPTY) {
-		//Response from API was empty meaning object does exist
-	} else if (status == UAPI_TIMEOUT) {
-		//Most likely the API is down
-	} else if (status == UAPI_CLIENTERROR) {
-		//Something was wrong with the request made
-	} else if (status == UAPI_SERVERERROR) {
-		// Something went wrong on the server side
-	} else if (status == UAPI_NOTFOUND) {
-		// Used with some discord call backs to signify user wasn't found or channel wasn't found
-	} else if (status == UAPI_UNAUTHORIZED) {
-		// not able to be implemented fully but shows that the client wasn't authenticated correctly
-	}
+   if (status == UAPI_SUCCESS){
+      YourClassName dataload;
+      if (UApiJSONHandler<YourClassName>.FromString(data, dataload)){
+         //Do you thing
+      } else {
+         Error("Failed to convert data to object");
+      }
+   } else if (status == UAPI_EMPTY) {
+      //Response from API was empty meaning object does exist
+   } else if (status == UAPI_TIMEOUT) {
+      //Most likely the API is down
+   } else if (status == UAPI_CLIENTERROR) {
+      //Something was wrong with the request made
+   } else if (status == UAPI_SERVERERROR) {
+      // Something went wrong on the server side
+   } else if (status == UAPI_NOTFOUND) {
+      // Used with some discord call backs to signify user wasn't found or channel wasn't found
+   } else if (status == UAPI_UNAUTHORIZED) {
+      // not able to be implemented fully but shows that the client wasn't authenticated correctly
+   }
 }
 ```
