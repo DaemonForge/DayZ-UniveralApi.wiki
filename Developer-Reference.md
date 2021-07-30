@@ -52,12 +52,12 @@ protected void CBMyCallBackFunction(int cid, int status, string guid, string dat
 
 # Transactions
 Updates a sub value inside the object in the database then returns the new value only works with floats or ints
-Sub objects can be used with dot notation aka MySubObject.SubObjectVar
-Will return status of UAPI_SUCCESS if operations was successful
+Sub objects can be used with dot notation aka `MySubObject.SubObjectVar`
+Will return status of `UAPI_SUCCESS` if operations was successful
 * _Only works on server_
 ```cpp
 int Transaction(string oid, string element, float value){}
-int Transaction(string oid, string element, float value, Class cbInstance, string cbFunction){} //Return's type UApiTransactionResponse
+int Transaction(string oid, string element, float value, Class cbInstance, string cbFunction){} //Returns type UApiTransactionResponse
 ```
 ### Transactions Call back function
 ```cpp
