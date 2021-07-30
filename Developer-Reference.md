@@ -6,7 +6,7 @@ class UApiDBHandler<Class T> extends UApiDBHandlerBase
 
 ```cpp
 static autoptr UApiDBHandler<myClass> m_MyModHandler = new UApiDBHandler<myClass>("MyMod", PLAYER_DB); //PLAYER_DB or OBJECT_DB
-m_MyModHandler.Save("GUID", myObject); //returns Call ID
+m_MyModHandler.Save("GUID", myObject);
 m_MyModHandler.Load("GUID", player, "CBMyCallBackFunction"); 
 ```
 ### NOTE
