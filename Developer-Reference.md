@@ -95,6 +95,7 @@ Queries allow you to search the database for you objects and return them in an a
 - Query Example `"{ \"MyVar\": { \"$gte\": 5} }"` would return all objects that have MyVar = 5 or higher
 - Query Example `"{ \"MyTStrringArray\": "somevalue" }"` would return all objects that have a value of 'somevalue' inside the array
 - Query Example `"{ \"MySubObject.SubVar\": 3 }"` would return all objects that have a SubVar = 3 inside a sub object this also works if the sub object was an array
+
 - Only works on server for Player DB
 - Works server and client on ObjectDB
 ```cpp
