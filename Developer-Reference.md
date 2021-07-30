@@ -1,5 +1,5 @@
 ## Using Templated Class DB Handler
-This is the newest Method in which modders can interact with the Universal API's MongoDB Endpoints provding access to modders to be able to build mods that utilize the Universal API Webservice to not only build more powerful mods but also provide the ability to have those mods work persistent data across multiple servers.
+This is the newest Method in which modders can interact with the Universal API's MongoDB Endpoints providing access to modders to be able to build mods that utilize the Universal API Webservice.
 ```c
 class UApiDBHandler<Class T> extends UApiDBHandlerBase
 ```
