@@ -17,6 +17,7 @@ m_MyModHandler.Load("GUID", player, "CBMyCallBackFunction");
 int Save(string oid, Class object){}
 int Save(string oid, Class object, Class cbInstance, string cbFunction){}
 
+//Load allows you to pass default Object/Json in order to create the object if it doesn't exsit
 int Load(string oid, Class cbInstance, string cbFunction, string defaultJson = "{}"){}
 int Load(string oid, Class cbInstance, string cbFunction, Class defaultObject){}
 ```
