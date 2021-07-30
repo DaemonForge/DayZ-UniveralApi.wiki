@@ -69,7 +69,6 @@ class UApiDBHandler<Class T> extends UApiDBHandlerBase
 	will return status of UAPI_SUCCESS if operations was successful
 	*/
 	int Update(string oid, string element, string value, string operation = UpdateOpts.SET){}
-	
 	int Update(string oid, string element, string value, string operation, Class cbInstance, string cbFunction){} //Return's Type UApiUpdateResponse
 ```
 
