@@ -10,7 +10,7 @@ m_MyModHandler.Save("GUID", myObject); //returns Call ID
 m_MyModHandler.Load("GUID", player, "CBMyCallBackFunction"); 
 ```
 ### NOTE
-***All functions return a int matching the call back function id which can be used to cancel the call back using `UApi().RequestCallCancel(callId)` to stop the call back function from running this is useful as call backs on NULL objects can cause access violations so make sure you track and cancel call backs on object destruction***
+***All functions return a int matching the call back function id which can be used to cancel the call back using `UApi().RequestCallCancel(callId)` to stop the call back function from running this is useful as call backs on NULL instances can cause access violations so make sure you track and cancel call backs on object destruction***
 
 # Loading And Saving Data
 ```cpp
