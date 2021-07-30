@@ -11,7 +11,7 @@ m_MyModHandler.Load("GUID", player, "CBMyCallBackFunction");
 ```
 ### NOTE
 ***All functions return a int matching the call back function id which can be used to cancel the call back using `UApi().RequestCallCancel(callId)` to stop the call back function from running this is useful as call backs on NULL instances can cause access violations so make sure you track and cancel call backs on object destruction***
-# Loading And Saving Data
+# Saving And Loading Data
 Lets you save and load data to the api/database
 * _Save Works Server Side Only_
 * _Load On PlayerDB only works on client for the player the auth key was issued for._
