@@ -107,7 +107,7 @@ protected void MyCallBackFunction(int cid, int status, string guid, UApiQueryRes
 
 
 
-## Using the raw json api
+# Using the raw json api
 Some basic documentation for the current  Updated features.
 ```c
 //Client side is read only serverside for read and write
