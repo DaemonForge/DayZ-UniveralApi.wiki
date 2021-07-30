@@ -15,7 +15,10 @@ UApi().ds().
 
 ```c
     int GetUser(string GUID, Class instance, string function)
-    int GetUserWithPlainId(string plainId, Class instance, string function)
+```
+
+```c
+    int UserSend(string GUID, string message,  Class instance = NULL, string function = "");
 ```
 
 ```c
