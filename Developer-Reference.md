@@ -1,11 +1,11 @@
 ## Using Templated Class DB Handler
-
+This is the newest Method in which modders can interact with the Universal API's MongoDB Endpoints provding access to modders to be able to build mods that utilize the Universal API Webservice to not only build more powerful mods but also provide the ability to have those mods work persistent data across multiple servers.
 ```c
 class UApiDBHandler<Class T> extends UApiDBHandlerBase
 ```
-
+Simple example on how you could use it
 ```cpp
-static autoptr UApiDBHandler<myClass> m_MyModHandler = new UApiDBHandler<myClass>("MyMod", PLAYER_DB); //PLAYER_DB or OBJECT_DB
+autoptr UApiDBHandler<myClass> m_MyModHandler = new UApiDBHandler<myClass>("MyMod", PLAYER_DB); //PLAYER_DB or OBJECT_DB
 m_MyModHandler.Save("GUID", myObject);
 m_MyModHandler.Load("GUID", player, "CBMyCallBackFunction"); 
 ```
