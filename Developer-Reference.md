@@ -1,8 +1,7 @@
 ## Using templated Class API
 
 ```c
-/* Just an idea?? for future implmentations 
-
+/* 
 	static autoptr UApiDBHandler<myClass> m_MyModHandler = new UApiDBHandler<myClass>("MyMod", PLAYER_DB); //PLAYER_DB or OBJECT_DB
 	
 	m_MyModHandler.Save("GUID", myObject); //returns Call ID
