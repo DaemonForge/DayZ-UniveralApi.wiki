@@ -11,9 +11,9 @@ m_MyModHandler.Load("GUID", player, "CBMyCallBackFunction");
 ```
 ### NOTE
 ***All functions return a int matching the call back function id which can be used to cancel the call back using `UApi().RequestCallCancel(callId)` to stop the call back function from running this is useful as call backs on NULL instances can cause access violations so make sure you track and cancel call backs on object destruction***
-- Save Works Server Side Only
-- Load On PlayerDB only works on client for the player the auth key was issued for.
-- Load On ObjectDB works both client and server
+_Save Works Server Side Only_
+_Load On PlayerDB only works on client for the player the auth key was issued for._
+_Load On ObjectDB works both client and server_
 # Loading And Saving Data
 ```cpp
 int Save(string oid, Class object){}
@@ -75,7 +75,7 @@ Values can be in JSON format to update or push elements into arrays
    
 Sub objects can be used with dot notation aka `MySubObject.SubObjectVar`
 will return status of `UAPI_SUCCESS` if operations was successful
-- Only works on server
+_Only works on server_
 ```cpp
 int Update(string oid, string element, string value, string operation = UpdateOpts.SET){}
 int Update(string oid, string element, string value, string operation, Class cbInstance, string cbFunction){} //Return's Type UApiUpdateResponse
@@ -96,8 +96,8 @@ Queries allow you to search the database for you objects and return them in an a
 - Query Example `"{ \"MyTStrringArray\": "somevalue" }"` would return all objects that have a value of 'somevalue' inside the array
 - Query Example `"{ \"MySubObject.SubVar\": 3 }"` would return all objects that have a SubVar = 3 inside a sub object this also works if the sub object was an array
 
-- Only works on server for Player DB
-- Works server and client on ObjectDB
+_Only works on server for Player DB_
+_Works server and client on ObjectDB_
 ```cpp
 int Query(UApiQueryBase query, Class cbInstance, string cbFunction){}
 int Query(string query, Class cbInstance, string cbFunction){}
