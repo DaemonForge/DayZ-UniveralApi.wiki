@@ -1,5 +1,7 @@
 ## Using Templated Class DB Handler
 This is the newest Method in which modders can interact with the Universal API's MongoDB Endpoints providing access to modders to be able to build mods that utilize the Universal API Webservice.
+
+* _**oid**_ _is the Object ID or Player Id(Can Use Steam64id or GUID)_
 ```c
 class UApiDBHandler<Class T> extends UApiDBHandlerBase
 ```
@@ -12,7 +14,7 @@ m_MyModHandler.Load("GUID", player, "CBMyCallBackFunction");
 ### NOTE
 ***All functions return a int matching the call back function id which can be used to cancel the call back using `UApi().RequestCallCancel(callId)` to stop the call back function from running this is useful as call backs on NULL instances can cause access violations so make sure you track and cancel call backs on object destruction***
 # Saving And Loading Data
-Lets you save and load data to the api/database
+Lets you save and load data to the api/database 
 * _Save Works Server Side Only_
 * _Load On PlayerDB only works on client for the player the auth key was issued for._
 * _Load On ObjectDB works both client and server_
@@ -26,7 +28,7 @@ int Load(string oid, Class cbInstance, string cbFunction, Class defaultObject){}
 ```
 ### Load and Save Callback function
 ```cpp
-protected void CBMyCallBackFunction(int cid, int status, string guid, myClass data) {
+protected void CBMyCallBackFunction(int cid, int status, string oid, myClass data) {
    if ( status == UAPI_SUCCESS ){
       //Do something with data
    }
