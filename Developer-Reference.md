@@ -43,7 +43,7 @@ int LoadJson(string oid, Class cbInstance, string cbFunction, string defaultJson
 ```
 ### Load Json Callback Function
 ```cpp
-protected void CBMyCallBackFunction(int cid, int status, string guid, string data) {
+protected void CBMyCallBackFunction(int cid, int status, string oid, string data) {
    if ( status == UAPI_SUCCESS ){
       //Do something with data you use 
       autoptr myClass obj;
@@ -65,7 +65,7 @@ int Transaction(string oid, string element, float value, Class cbInstance, strin
 ```
 ### Transactions Call back function
 ```cpp
-protected void CBMyCallBackFunction(int cid, int status, string guid, UApiTransactionResponse data) {
+protected void CBMyCallBackFunction(int cid, int status, string oid, UApiTransactionResponse data) {
    if ( status == UAPI_SUCCESS ){
       //Value Updated Successfully
       float newValue = data.Value;
@@ -87,7 +87,7 @@ int Update(string oid, string element, string value, string operation, Class cbI
 ```
 ### Update  Call back function
 ```cpp
-protected void CBMyCallBackFunction(int cid, int status, string guid, UApiUpdateResponse data) {
+protected void CBMyCallBackFunction(int cid, int status, string oid, UApiUpdateResponse data) {
    if ( status == UAPI_SUCCESS ){
       //Value Updated Successfully
    }
@@ -110,7 +110,7 @@ int Query(string query, Class cbInstance, string cbFunction){}
 ```
 ### Call Back Function
 ```cpp
-protected void MyCallBackFunction(int cid, int status, string guid, UApiQueryResult<myClass> data) {
+protected void MyCallBackFunction(int cid, int status, string oid/* oid will be empty */, UApiQueryResult<myClass> data) {
    if ( status == UAPI_SUCCESS ){
       //Do something with data
       array<autoptr myClass> results = data.GetResults();
