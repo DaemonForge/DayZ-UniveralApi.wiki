@@ -1,7 +1,9 @@
 ## Using Templated Class DB Handler
 This is the newest Method in which modders can interact with the Universal API's MongoDB Endpoints providing access to modders to be able to build mods that utilize the Universal API Webservice.
 
-* _**oid**_ _is the Object ID or Player Id(Can Use Steam64id or GUID)_
+* _**oid**_ _is the Object ID or Player ID(Can Use Steam64id or GUID)_
+
+_Steam64ID's are converted to the GUID when it hits the API_
 ```c
 class UApiDBHandler<Class T> extends UApiDBHandlerBase
 ```
