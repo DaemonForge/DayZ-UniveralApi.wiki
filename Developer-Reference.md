@@ -99,7 +99,7 @@ Queries allow you to search the database for you objects and return them in an a
 Uses MongoDB Queries https://docs.mongodb.com/manual/tutorial/query-documents/
 - Query Example `"{ \"MyVar\": 3 }"` would return all objects that have MyVar = 3
 - Query Example `"{ \"MyVar\": { \"$gte\": 5} }"` would return all objects that have MyVar = 5 or higher
-- Query Example `"{ \"MyTStrringArray\": "somevalue" }"` would return all objects that have a value of 'somevalue' inside the array
+- Query Example `"{ \"MyTStrringArray\": \"somevalue\" }"` would return all objects that have a value of 'somevalue' inside the array
 - Query Example `"{ \"MySubObject.SubVar\": 3 }"` would return all objects that have a SubVar = 3 inside a sub object this also works if the sub object was an array
 
 * _Only works on server for Player DB_
