@@ -26,7 +26,8 @@ int Save(string oid, Class object, Class cbInstance, string cbFunction){}
 
 //Load allows you to pass default Object/Json in order to create the object if it doesn't exist (only works on server)
 int Load(string oid, Class cbInstance, string cbFunction, string defaultJson = "{}"){}
-int Load(string oid, Class cbInstance, string cbFunction, Class defaultObject){}
+int Load(string oid, Class cbInstance, string cbFunction, Class inObject){} 
+//Will load onto the passed Object and return it in the Callback function, will also use the inObject as the default if the object doesn't exist in the the database
 ```
 ### Load and Save Callback function
 ```cpp
