@@ -131,44 +131,66 @@ UApi().db(PLAYER_DB).   //Client Side reads to only their own GUID
 UApi().db(OBJECT_DB).    //Client Side reads to all data
 ```
 
-```c
-//Save data to the database
-int Save(string mod, string oid, string jsonString, Class instance = NULL, string function = "")
+### Saving Json to API
+```cpp
+int Save(string mod, string oid, string jsonString) {}
+int Save(string mod, string oid, string jsonString, Class instance, string function) {}
+int Save(string mod, string oid, string jsonString, UApiCallbackBase cb) {}
 ```
 
+### Loading Json From API
+```cpp
+int Load(string mod, string oid, UApiCallbackBase cb, string jsonString = "{}") {}
+int Load(string mod, string oid, Class instance, string function, string jsonString = "{}") {}
+```	
 
-```c
-//Can pass default in the jsonString to have the data set the data to that value if it doesn't exsit
-int Load(string mod, string oid, Class instance, string function, string jsonString = "{}") 
+### Query from the API
+```cpp	
+int Query(string mod, UApiQueryBase query, UApiCallbackBase cb) {}
+int Query(string mod, UApiQueryBase query, Class instance, string function) {}
 ```
 
-
-```c
-// Mongo DB Queries including sub object array search is possible 
-int Query(string mod, UApiQueryObject query, Class instance, string function)
+### Increment a value on the API
+```cpp	
+int Increment(string mod, string oid, string element, float value = 1){}
 ```
 
-
-```c
-// Dot Notation for elements aka to update something else you can do "something.somethingelse" as the element
-//{ something: {
-//    somethingelse: 1 }
-//} 
-int Transaction(string mod, string oid, string element, float value = 1, Class instance = NULL, string function = "")
+### Runs Transaction 
+Plan to eventually have ability to set min and max values.
+```cpp
+int Transaction(string mod, string oid, string element, float value) {}
+int Transaction(string mod, string oid, string element, float value, UApiCallbackBase cb) {}
+int Transaction(string mod, string oid, string element, float value, Class instance, string function) {}
 ```
 
-```c
-int Update(string mod, string oid, string element, string value, string operation = "set", Class instance = NULL, string function = "")
-//Valid update Opertation 
-// `set` to set the value of an element
-// `pull` to pull a value out of an array
-// `push` to push a value into an array
-// `pullAll` to empty an array
-// `unset` to remove an element from the database
-// `mul` to mulitply an element by the value in the database
-// `rename` to rename an element in the database
+### Updates an element in the database
+```cpp
+int Update(string mod, string oid, string element, string value, string operation = UpdateOpts.SET) {}
+int Update(string mod, string oid, string element, string value, string operation, UApiCallbackBase cb) {}
+int Update(string mod, string oid, string element, string value, string operation, Class instance, string function) {}
 ```
 
+## Globals Json API
+```c
+UApi().globals().
+```
+```cpp
+int Save(string mod, string jsonString) {}
+int Save(string mod, string jsonString, Class instance, string function) {}
+int Save(string mod, string jsonString, UApiCallbackBase cb) {}
+
+int Load(string mod, Class instance, string function, string jsonString = "{}") {}
+int Load(string mod, UApiCallbackBase cb, string jsonString = "{}") {}
+	
+int Increment(string mod, string element, float value = 1){}
+	
+int Transaction(string mod, string element, float value) {}
+int Transaction(string mod, string element, float value, Class instance, string function) {}
+int Transaction(string mod, string element, float value, UApiCallbackBase cb) {}
+
+//This will change to match 
+int Update(string mod, string element, string value, string operation = UpdateOpts.SET, Class instance = NULL, string function = "") {}
+```
 
 ## Call Back Function
 ```c
