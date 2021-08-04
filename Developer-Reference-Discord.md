@@ -1,41 +1,162 @@
-
+# Discord Developer Reference 
+You can access the Discord API function using `UApi().ds().` 
+Example Usage
 ```c
-UApi().ds().
+UApi().ds().AddRole("GUID", "ROLEID");
+
+UApi().ds().UserSend("GUID", "Message to dm to user");
+
+UApi().ds().ChannelMessages("CHANNELID", callbackInstance, "CBCallBackFunction");
+
+protected void CBCallBackFunction(int cid, int status, string oid/*Channel ID*/, UApiDiscordMessagesResponse data) {
+   if ( status == UAPI_SUCCESS ){
+      //Do something with data
+      autoptr array<UApiDiscordMessage> Messages = data.Messages;
+   }
+}
+```
+- _Setting `ReturnString` to `true` will return strings instead of objects_
+
+# User Functions
+## Get User
+This will return a `UApiDiscordUser` Object that contains the roles and discord info
+- _Client side you can only get the player's Discord Object for the player the auth token is issued to_
+```cpp
+int GetUser(string GUID, Class instance, string function, bool ReturnString = false) {}	
+```
+### GetUser Callback function
+```cpp
+protected void CBCallBackFunction(int cid, int status, string oid/*GUID/PlainID*/, UApiDiscordUser data) {
+   if ( status == UAPI_SUCCESS ){
+      //Do something with data
+   } else if ( status == UAPI_NOTSETUP ){
+      //User's Discord isn't setup
+   } else if ( status == UAPI_NOTFOUND){
+      //User's Discord is set up but they are no longer part of the discord.
+   }
+}
 ```
 
-
+## Add and Remove Discord Roles
+- _Can Only be used server side_
+### Add Role
 ```cpp
-//Returns a link for the player based on the players steam id so they can connect there discord to there steam account
-string Link(string PlainId = ""){}
-		
-//Add's a role to a user's connected discord
 int AddRole(string GUID, string RoleId, Class instance = NULL, string function = "", bool ReturnString = false) {}
-	
-//Removes a role from a user's connected discord
+```
+### Remove Role
+```cpp
 int RemoveRole(string GUID, string RoleId, Class instance = NULL, string function = "", bool ReturnString = false) {}
-	
-//Sends a DM to a user's discord retuns `StatusObject`
+```
+### Add & Remove Roles Callback Function
+Returns' the Updated User Object with a status
+```cpp
+protected void CBCallBackFunction(int cid, int status, string oid/*GUID/PlainID*/, UApiDiscordUser data) {
+   if ( status == UAPI_SUCCESS ){
+      //Do something with data
+   } else if ( status == UAPI_NOTSETUP ){
+      //User's Discord isn't setup
+   } else if ( status == UAPI_NOTFOUND){
+      //User's Discord is set up but they are no longer part of the discord.
+   } else {
+      Print("Error Adding Role: " + data.Error);
+   }
+}
+```
+
+## Send Message
+Sends a DM to a user's discord returns `UApiDiscordStatusObject`
+- _Can Only be used server side_
+```cpp
 int UserSend(string GUID, string message,  Class instance = NULL, string function = "", bool ReturnString = false){}
-
-//Return's a User's `UApiDiscordUser` Object 
-int GetUser(string GUID, Class instance, string function, bool ReturnString = false) {}	
-
-//Creates a Channel in the discord
+```
+### Send Message Callback
+```cpp
+protected void CBCallBackFunction(int cid, int status, string oid/*GUID/PlainID*/, UApiDiscordStatusObject data) {
+   if ( status == UAPI_SUCCESS ){
+      //Do something with data
+      Print("Message sent to use Message ID is" + data.oid);
+   } else if ( status == UAPI_NOTSETUP ){
+      //User's Discord isn't setup
+   } else {
+      Print("Error sending DM: " + data.Error);
+   }
+}
+```
+# Channel Functions
+## Create a Channel
+- _Can Only be used server side_
+```cpp
 int ChannelCreate(string Name, UApiChannelOptions Options = NULL, Class instance = NULL, string function = "", bool ReturnString = false) {}
+```
+### Create Channel Callback
+```cpp
+protected void CBCallBackFunction(int cid, int status, string oid/*Channel Name*/, UApiDiscordStatusObject data) {
+   if ( status == UAPI_SUCCESS ){
+      Print("Channel was created with the ID of" + data.oid);
+   }
+}
+```
 
-//Deletes the Channel in the discord
+## Deletes the Channel in the discord
+- _Can Only be used server side_
+```cpp
 int ChannelDelete(string id, string reason, Class instance = NULL, string function = "", bool ReturnString = false){}
-
-//Edits a channel in the discord
+```
+## Edits a channel in the discord
+- _Can Only be used server side_
+```cpp
 int ChannelEdit(string id, string reason, autoptr UApiChannelUpdateOptions options, Class instance = NULL, string function = "", bool ReturnString = false){}
-
-//Sends messages to a channel in the discord
+```
+## Sends messages to a channel in the discord
+- _Server side full permissions that the bot has_
+- _Client side Bot and connected discord user must have Perms as well_
+```cpp
 int ChannelSend(string id, string message, Class instance = NULL, string function = "", bool ReturnString = false){}
 int ChannelSendEmbed(string id, UApiDiscordEmbed message, Class instance = NULL, string function = "", bool ReturnString = false){}
-
-//Retrieves the messages in a discord channel
+```
+### Send Messages to Channel Callback
+```cpp
+protected void CBCallBackFunction(int cid, int status, string oid/*Channel Id*/, UApiDiscordStatusObject data) {
+   if ( status == UAPI_SUCCESS ){
+      Print("Message was sent and has an id of" + data.oid);
+   }
+}
+```
+## Retrieves the messages in a discord channel
+Get an array of all the messages in the specified Channel
+- _Server side full permissions that the bot has_
+- _Client side Bot and connected discord user must have Perms as well_
+```cpp
 int ChannelMessages(string id,  Class instance, string function, autoptr UApiDiscordChannelFilter filter = NULL, bool ReturnString = false){}
-	
-//A way to check if a player's discord is set up before they connect to the server and get an authkey
+```
+### Channel Messages Callback Function
+```cpp
+protected void CBCallBackFunction(int cid, int status, string oid/*Channel ID*/, UApiDiscordMessagesResponse data) {
+   if ( status == UAPI_SUCCESS ){
+      //Do something with data
+      autoptr array<UApiDiscordMessage> Messages = data.Messages;
+   }
+}
+```
+# Utility Functions
+
+## Link
+Returns a link for the player based on the players steam id so they can connect there discord to there steam account, you can also manually pass the SteamID if you want do something server side but leave it blank client side and it will make for the user, the link is just `https://[IP]/Discord/[SteamID]` if you want to program it and you can use `GetDayZGame().GetSteamId()` client side to get the steam id.
+```cpp
+string Link(string PlainId = ""){}
+```
+
+## Check Discord
+```cpp
 int CheckDiscord(string PlainId, Class instance, string function,  string baseUrl = "", bool ReturnString = false){}
+```
+### Check Callback
+```cpp
+protected void CBCallBackFunction(int cid, int status, string oid/*GUID/PlainID*/, StatusObject data) {
+   if ( status == UAPI_SUCCESS ){
+      //User has a discord account connected
+   } else if ( status == UAPI_NOTFOUND ){
+      //User does not have a discord account connected or they have left the discord
+   }
+}
 ```
