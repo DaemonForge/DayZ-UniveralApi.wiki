@@ -119,6 +119,10 @@ int ChannelSendEmbed(string id, UApiDiscordEmbed message, Class instance = NULL,
 protected void CBCallBackFunction(int cid, int status, string oid/*Channel Id*/, UApiDiscordStatusObject data) {
    if ( status == UAPI_SUCCESS ){
       Print("Message was sent and has an id of" + data.oid);
+   } else if (status == UAPI_UNAUTHORIZED){
+      //Client doesn't have permissions to access the channel
+   } else if (status == UAPI_NOTFOUND){
+      //Channel couldn't be found
    }
 }
 ```
@@ -135,6 +139,10 @@ protected void CBCallBackFunction(int cid, int status, string oid/*Channel ID*/,
    if ( status == UAPI_SUCCESS ){
       //Do something with data
       autoptr array<UApiDiscordMessage> Messages = data.Messages;
+   } else if (status == UAPI_UNAUTHORIZED){
+      //Client doesn't have permissions to access the channel
+   } else if (status == UAPI_NOTFOUND){
+      //Channel couldn't be found
    }
 }
 ```
