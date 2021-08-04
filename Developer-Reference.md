@@ -63,7 +63,8 @@ Will return status of `UAPI_SUCCESS` if operations was successful
 * _Only works on server_
 ```cpp
 int Transaction(string oid, string element, float value){}
-int Transaction(string oid, string element, float value, Class cbInstance, string cbFunction){} //Returns type UApiTransactionResponse
+int Transaction(string oid, string element, float value, Class cbInstance, string cbFunction){}
+int Transaction(string oid, string element, float value, float min, float max, Class cbInstance, string cbFunction){} // Coming in 1.1.0
 ```
 ### Transactions Call back function
 ```cpp
@@ -71,6 +72,10 @@ protected void CBMyCallBackFunction(int cid, int status, string oid, UApiTransac
    if ( status == UAPI_SUCCESS ){
       //Value Updated Successfully
       float newValue = data.Value;
+   } else if ( status == UAPI_ERROR ){
+      //Failed to update the value 
+   } else if ( status == UAPI_NOTFOUND){
+      //The item that you tried to update doesn't exist
    }
 }
 ```
