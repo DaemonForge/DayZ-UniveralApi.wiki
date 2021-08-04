@@ -102,10 +102,26 @@ protected void CBCallBackFunction(int cid, int status, string oid/*Channel Name*
 ```cpp
 int ChannelDelete(string id, string reason, Class instance = NULL, string function = "", bool ReturnString = false){}
 ```
+### Deletes Channel Callback
+```cpp
+protected void CBCallBackFunction(int cid, int status, string oid/*Channel Name*/, UApiDiscordStatusObject data) {
+   if ( status == UAPI_SUCCESS ){
+      //Channel was successfully deleted
+   }
+}
+```
 ## Edits a channel in the discord
 - _Can Only be used server side_
 ```cpp
 int ChannelEdit(string id, string reason, autoptr UApiChannelUpdateOptions options, Class instance = NULL, string function = "", bool ReturnString = false){}
+```
+### Edit Channel Callback
+```cpp
+protected void CBCallBackFunction(int cid, int status, string oid/*Channel Name*/, UApiDiscordStatusObject data) {
+   if ( status == UAPI_SUCCESS ){
+      //Channel was successfully edited
+   }
+}
 ```
 ## Sends messages to a channel in the discord
 - _Server side full permissions that the bot has_
