@@ -275,7 +275,28 @@ float rnd = Math.QRandomFloat(float min, float max);
 QRandomFlip
 Returns Random bool (true or false)*/
 bool rnd = Math.QRandomFlip();
+
+/*
+QRandomRemaining
+A way to check how many numbers are remaining encase you think you might go past the limits*/
+int remaining = Math.QRandomRemaining();
 ```
+### Request your own random numbers
+```cpp
+//Gets an array of random number from  0 to 65535 returns `UApiRandomNumberResponse`
+int RandomNumbers(int count/*Max 2048*/, Class instance, string function, string oid = "", bool ReturnString = false){}	
+//Gets an array of random number from  -2147483647 to 2147483647 returns `UApiRandomNumberResponse`
+int RandomNumbersFull(int count/*Max 4096*/, Class instance, string function, bool ReturnString = false, string oid = ""){}
+```
+### Random Number Callback function
+```
+protected void CBRandomNumber(int cid, int status, string oid, UApiRandomNumberResponse data){
+	if (status == UAPI_SUCCESS){
+		//Random Numbers Returned
+	}
+}
+```
+
 ## Toxicity 
 Use's Tensorflow [Toxicity Classifier](https://github.com/tensorflow/tfjs-models/tree/master/toxicity)
 
