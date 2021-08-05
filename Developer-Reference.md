@@ -1,5 +1,5 @@
 # Discord
-See [Developer Reference Discord Wiki Page](https://github.com/daemonforge/DayZ-UniveralApi/wiki/Developer-Reference-Discord)
+### See [Developer Reference Discord Wiki Page](https://github.com/daemonforge/DayZ-UniveralApi/wiki/Developer-Reference-Discord)
 
 # Database
 # Template DB Handler
