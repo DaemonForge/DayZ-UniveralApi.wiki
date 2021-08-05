@@ -132,7 +132,7 @@ int Query(string query, Class cbInstance, string cbFunction){}
 ```
 ### Call Back Function
 ```cpp
-protected void MyCallBackFunction(int cid, int status, string oid/* oid will be empty */, UApiQueryResult<myClass> data) {
+protected void CBMyCallBackFunction(int cid, int status, string oid/* oid will be empty */, UApiQueryResult<myClass> data) {
    if ( status == UAPI_SUCCESS ){
       //Do something with data
       array<autoptr myClass> results = data.GetResults();
@@ -241,6 +241,9 @@ void CallbackFunction(int cid, int status, string oid, string data){
 
 
 # Misc APIs
+
+***
+
 ## NOTE
 * _**Lots of these are being overhauled in 1.1.0 so keep that in mind for now**_
 
@@ -287,7 +290,7 @@ int UApi().api().RandomNumbersFull(int count/*Max 4096*/, Class instance, string
 ```
 ### Random Number Callback function
 ```c
-protected void CBRandomNumber(int cid, int status, string oid, UApiRandomNumberResponse data){
+protected void CBMyCallBackFunction(int cid, int status, string oid, UApiRandomNumberResponse data){
    if (status == UAPI_SUCCESS){
       //Random Numbers Returned
    }
@@ -307,7 +310,7 @@ int UApi().api().Translate(string Text, TStringArray To, Class instance, string 
 ```
 ### Translation Callback function
 ```c
-protected void CBRandomNumber(int cid, int status, string oid, UApiTranslationResponse data){
+protected void CBMyCallBackFunction(int cid, int status, string oid, UApiTranslationResponse data){
    if (status == UAPI_SUCCESS){
       //Translation Response
    }
