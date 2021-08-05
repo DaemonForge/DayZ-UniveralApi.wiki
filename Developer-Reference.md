@@ -1,3 +1,14 @@
+* [Discord](#Discord)
+* [Database](#Database)
+     * [Database Handler](#Template-DB-Handler)
+     * [Database JSON](#Database-JSON-Api)
+     * [Globals JSON API](#Globals-Json-API)
+     * [JSON Callback Function](#JSON-Callback-Function)
+* [Quantum Random](#Quantum-Random)
+* [Translation](#Translation)
+* [Toxicity](#Toxicity)
+* [QnA](#QnA)
+
 # Discord
 ### See [Developer Reference Discord Wiki Page](https://github.com/daemonforge/DayZ-UniveralApi/wiki/Developer-Reference-Discord)
 
@@ -239,6 +250,32 @@ or use [Microsoft Translate API](https://www.microsoft.com/en-us/translator/busi
 
 
 
+## Quantum Random
+This uses the [ANU Quantum Random Number API](https://qrng.anu.edu.au/) to generate truly random numbers I also pre generate numbers as soon as the Mod is ready for modders to they don't have to worry about having to worry about call backs and can use functions they are familiar with.
+
+4096 numbers are generated on both client and server, server side every 10 minutes it will check to see if its below 2000 numbers and generate more. client side its slower at every 25 minutes when the the client renews it's auth token
+### Functions
+```cpp
+/*
+QRandom
+Returns a random number between int.MIN and int.MAX */
+int rnd = Math.QRandom();
+
+/*
+QRandomInt
+Returns a random number between the values the min and max values due to the math I use I recommend not using differences of more than 10,000,000*/
+int rnd = Math.QRandomInt(int min, int max);
+
+/*
+QRandomFloat
+Returns a random number between the values the min and max values I recommend not using differences of more than 2,000,000,000*/
+float rnd = Math.QRandomFloat(float min, float max);
+
+/*
+QRandomFlip
+Returns Random bool (true or false)*/
+bool rnd = Math.QRandomFlip();
+```
 ## Toxicity 
 Use's Tensorflow [Toxicity Classifier](https://github.com/tensorflow/tfjs-models/tree/master/toxicity)
 
