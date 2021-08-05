@@ -141,6 +141,7 @@ protected void CBMyCallBackFunction(int cid, int status, string oid/* oid will b
 }
 ```
 
+***
 
 # Database JSON Api
 Some basic documentation for the current  Updated features.
@@ -239,10 +240,9 @@ void CallbackFunction(int cid, int status, string oid, string data){
 }
 ```
 
+***
 
 # Misc APIs
-
-***
 
 ## NOTE
 * _**Lots of these are being overhauled in 1.1.0 so keep that in mind for now**_
