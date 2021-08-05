@@ -193,6 +193,7 @@ int Update(string mod, string oid, string element, string value, string operatio
 ```
 
 ## Globals Json API
+Globals are used when your mod might just need one thing saved just for the mod, or more commonly used for configs if you want to make sure the config matches across all servers.
 ```c
 UApi().globals().
 ```
