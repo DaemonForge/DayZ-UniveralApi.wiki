@@ -15,7 +15,7 @@ protected void CBCallBackFunction(int cid, int status, string oid/*Channel ID*/,
    }
 }
 ```
-- _Setting `ReturnString` to `true` will return strings instead of objects_
+- _Setting `ReturnString` to `true` will return JSON Strings instead of objects_
 
 # User Functions
 ## Get User
