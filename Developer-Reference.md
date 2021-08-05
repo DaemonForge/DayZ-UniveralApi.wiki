@@ -1,4 +1,8 @@
-## Using Templated Class DB Handler
+# Discord
+See [Developer Reference Discord Wiki Page](https://github.com/daemonforge/DayZ-UniveralApi/wiki/Developer-Reference-Discord)
+
+# Database
+# Template DB Handler
 This is the newest Method in which modders can interact with the Universal API's MongoDB Endpoints providing access to modders to be able to build mods that utilize the Universal API Webservice.
 
 * _**oid**_ _is the Object ID or Player ID(Can Use Steam64id or GUID)_
@@ -15,7 +19,7 @@ m_MyModHandler.Load("GUID", player, "CBMyCallBackFunction");
 ```
 ### NOTE
 ***All functions return a int matching the call back function id which can be used to cancel the call back using `UApi().RequestCallCancel(callId)` to stop the call back function from running this is useful as call backs on NULL instances can cause access violations so make sure you track and cancel call backs on object destruction***
-# Saving And Loading Data
+## Saving And Loading Data
 Lets you save and load data to the api/database 
 * _Save Works Server Side Only_
 * _Load On PlayerDB only works on client for the player the auth key was issued for._
@@ -56,7 +60,7 @@ protected void CBMyCallBackFunction(int cid, int status, string oid, string data
 }
 ```
 
-# Transactions
+## Transactions
 Updates a sub value inside the object in the database then returns the new value only works with floats or ints
 Sub objects can be used with dot notation aka `MySubObject.SubObjectVar`
 Will return status of `UAPI_SUCCESS` if operations was successful
@@ -80,7 +84,7 @@ protected void CBMyCallBackFunction(int cid, int status, string oid, UApiTransac
 }
 ```
 
-# Update Functions
+## Update Functions
 Updates a sub value inside the object in the database, can also use other operations
 https://github.com/daemonforge/DayZ-UniveralApi/blob/master/_UniversalApi/scripts/1_Core/Constants.c#L30
 Values can be in JSON format to update or push elements into arrays
@@ -101,7 +105,7 @@ protected void CBMyCallBackFunction(int cid, int status, string oid, UApiUpdateR
 }
 ```
 
-# Queries
+## Queries
 Queries allow you to search the database for you objects and return them in an array.
 Uses MongoDB Queries https://docs.mongodb.com/manual/tutorial/query-documents/
 - Query Example `"{ \"MyVar\": 3 }"` would return all objects that have MyVar = 3
@@ -127,8 +131,7 @@ protected void MyCallBackFunction(int cid, int status, string oid/* oid will be 
 ```
 
 
-
-# Using the raw json api
+# Database JSON Api
 Some basic documentation for the current  Updated features.
 ```c
 //Client side is read only serverside for read and write
@@ -197,7 +200,7 @@ int Transaction(string mod, string element, float value, UApiCallbackBase cb) {}
 int Update(string mod, string element, string value, string operation = UpdateOpts.SET, Class instance = NULL, string function = "") {}
 ```
 
-## Call Back Function
+### JSON Callback Function
 ```c
 /* 
 cid - is the call ID returned when the function request was called
@@ -228,3 +231,22 @@ void CallbackFunction(int cid, int status, string oid, string data){
    }
 }
 ```
+
+
+# Misc APIs
+## NOTE
+_**Lots of these are being overhauled in 1.1.0 so keep that in mind for now**_
+## Translation
+By default uses my libre translate api https://translate.daemonforge.dev/
+You can setup your own with [https://github.com/LibreTranslate/LibreTranslate](https://github.com/LibreTranslate/LibreTranslate)
+or use [Microsoft Translate API](https://www.microsoft.com/en-us/translator/business/translator-api/) These are configured on the WebService side. as a modder you can just use the functions, Microsoft's is better and more accurate and has a free tier 
+
+
+
+## Toxicity 
+Use's Tensorflow [Toxicity Classifier](https://github.com/tensorflow/tfjs-models/tree/master/toxicity)
+
+
+## QnA
+Need Account and Api Keys from [qnamaker.ai](https://www.qnamaker.ai/)
+
