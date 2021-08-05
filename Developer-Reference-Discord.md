@@ -104,7 +104,7 @@ int ChannelDelete(string id, string reason, Class instance = NULL, string functi
 ```
 ### Deletes Channel Callback
 ```cpp
-protected void CBCallBackFunction(int cid, int status, string oid/*Channel Name*/, UApiDiscordStatusObject data) {
+protected void CBCallBackFunction(int cid, int status, string oid/*Channel Id*/, UApiDiscordStatusObject data) {
    if ( status == UAPI_SUCCESS ){
       //Channel was successfully deleted
    }
@@ -117,7 +117,7 @@ int ChannelEdit(string id, string reason, autoptr UApiChannelUpdateOptions optio
 ```
 ### Edit Channel Callback
 ```cpp
-protected void CBCallBackFunction(int cid, int status, string oid/*Channel Name*/, UApiDiscordStatusObject data) {
+protected void CBCallBackFunction(int cid, int status, string oid/*Channel Id*/, UApiDiscordStatusObject data) {
    if ( status == UAPI_SUCCESS ){
       //Channel was successfully edited
    }
