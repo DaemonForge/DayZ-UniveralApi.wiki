@@ -243,18 +243,13 @@ void CallbackFunction(int cid, int status, string oid, string data){
 # Misc APIs
 ## NOTE
 _**Lots of these are being overhauled in 1.1.0 so keep that in mind for now**_
-## Translation
-By default uses my libre translate api https://translate.daemonforge.dev/
-You can setup your own with [https://github.com/LibreTranslate/LibreTranslate](https://github.com/LibreTranslate/LibreTranslate)
-or use [Microsoft Translate API](https://www.microsoft.com/en-us/translator/business/translator-api/) These are configured on the WebService side. as a modder you can just use the functions, Microsoft's is better and more accurate and has a free tier 
-
-
 
 ## Quantum Random
 This uses the [ANU Quantum Random Number API](https://qrng.anu.edu.au/) to generate truly random numbers I also pre generate numbers as soon as the Mod is ready for modders to they don't have to worry about having to worry about call backs and can use functions they are familiar with.
 
 4096 numbers are generated on both client and server, server side every 10 minutes it will check to see if its below 2000 numbers and generate more. client side its slower at every 25 minutes when the the client renews it's auth token
-### Functions
+### Math Functions
+This works as of 1.0.0
 ```cpp
 /*
 QRandom
@@ -282,9 +277,11 @@ A way to check how many numbers are remaining encase you think you might go past
 int remaining = Math.QRandomRemaining();
 ```
 ### Request your own random numbers
+You can always check and refresh the Math Random stock using `UApi().CheckAndRenewQRandom()`
+-_This documentation references the 1.1.0 Version if you want to use this just wait till the 1.1.0 release_
 ```cpp
 //Gets an array of random number from  0 to 65535 returns `UApiRandomNumberResponse`
-int RandomNumbers(int count/*Max 2048*/, Class instance, string function, string oid = "", bool ReturnString = false){}	
+int RandomNumbers(int count/*Max 2048*/, Class instance, string function, string oid = "", bool ReturnString = false){}
 //Gets an array of random number from  -2147483647 to 2147483647 returns `UApiRandomNumberResponse`
 int RandomNumbersFull(int count/*Max 4096*/, Class instance, string function, bool ReturnString = false, string oid = ""){}
 ```
@@ -296,6 +293,14 @@ protected void CBRandomNumber(int cid, int status, string oid, UApiRandomNumberR
 	}
 }
 ```
+
+## Translation
+By default uses my libre translate api https://translate.daemonforge.dev/
+You can setup your own with [https://github.com/LibreTranslate/LibreTranslate](https://github.com/LibreTranslate/LibreTranslate)
+or use [Microsoft Translate API](https://www.microsoft.com/en-us/translator/business/translator-api/) These are configured on the WebService side. as a modder you can just use the functions, Microsoft's is better and more accurate and has a free tier 
+-_This Documentation is for the Revised 1.1.0 Version_
+
+
 
 ## Toxicity 
 Use's Tensorflow [Toxicity Classifier](https://github.com/tensorflow/tfjs-models/tree/master/toxicity)
