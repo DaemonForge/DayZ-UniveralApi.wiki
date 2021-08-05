@@ -242,14 +242,14 @@ void CallbackFunction(int cid, int status, string oid, string data){
 
 # Misc APIs
 ## NOTE
-_**Lots of these are being overhauled in 1.1.0 so keep that in mind for now**_
+* _**Lots of these are being overhauled in 1.1.0 so keep that in mind for now**_
 
 ## Quantum Random
 This uses the [ANU Quantum Random Number API](https://qrng.anu.edu.au/) to generate truly random numbers I also pre generate numbers as soon as the Mod is ready for modders to they don't have to worry about having to worry about call backs and can use functions they are familiar with.
 
 4096 numbers are generated on both client and server, server side every 10 minutes it will check to see if its below 2000 numbers and generate more. client side its slower at every 25 minutes when the the client renews it's auth token
 ### Math Functions
-This works as of 1.0.0
+_This works as of 1.0.0_
 ```cpp
 /*
 QRandom
@@ -278,7 +278,7 @@ int remaining = Math.QRandomRemaining();
 ```
 ### Request your own random numbers
 You can always check and refresh the Math Random stock using `UApi().CheckAndRenewQRandom()`
--_This documentation references the 1.1.0 Version if you want to use this just wait till the 1.1.0 release_
+* _This documentation references the 1.1.0 Version if you want to use this just wait till the 1.1.0 release_
 ```cpp
 //Gets an array of random number from  0 to 65535 returns `UApiRandomNumberResponse`
 int RandomNumbers(int count/*Max 2048*/, Class instance, string function, string oid = "", bool ReturnString = false){}
