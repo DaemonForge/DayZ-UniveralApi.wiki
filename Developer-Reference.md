@@ -133,8 +133,10 @@ protected void MyCallBackFunction(int cid, int status, string oid/* oid will be 
 
 # Database JSON Api
 Some basic documentation for the current  Updated features.
+
+There are two main ways to receive the call backs
 ```c
-//Client side is read only serverside for read and write
+//Client side is read only server side for read and write
 UApi().db(PLAYER_DB).   //Client Side reads to only their own GUID
 UApi().db(OBJECT_DB).    //Client Side reads to all data
 ```
@@ -220,14 +222,8 @@ void CallbackFunction(int cid, int status, string oid, string data){
       //Response from API was empty meaning object does exist
    } else if (status == UAPI_TIMEOUT) {
       //Most likely the API is down
-   } else if (status == UAPI_CLIENTERROR) {
-      //Something was wrong with the request made
-   } else if (status == UAPI_SERVERERROR) {
-      // Something went wrong on the server side
-   } else if (status == UAPI_NOTFOUND) {
-      // Used with some discord call backs to signify user wasn't found or channel wasn't found
-   } else if (status == UAPI_UNAUTHORIZED) {
-      // not able to be implemented fully but shows that the client wasn't authenticated correctly
+   } else {
+      //Some Other Happened
    }
 }
 ```
