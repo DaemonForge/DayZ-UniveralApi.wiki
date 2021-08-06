@@ -74,7 +74,7 @@ int UserSend(string GUID, string message,  Class cbInstance = NULL, string cbFun
 protected void CBCallBackFunction(int cid, int status, string oid/*GUID/PlainID*/, UApiDiscordStatusObject data) {
    if ( status == UAPI_SUCCESS ){
       //Do something with data
-      Print("Message sent to use Message ID is" + data.oid);
+      Print("Message sent to user Message ID is" + data.oid);
    } else if ( status == UAPI_NOTSETUP ){
       //User's Discord isn't setup
    } else {
