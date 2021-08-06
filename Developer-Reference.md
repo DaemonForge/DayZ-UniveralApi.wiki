@@ -159,20 +159,20 @@ There are two ways to handle the callbacks the main way being specifying the Ins
 ### Saving Json to API
 ```cpp
 int Save(string mod, string oid, string jsonString) {}
-int Save(string mod, string oid, string jsonString, Class instance, string function) {}
+int Save(string mod, string oid, string jsonString, Class cbInstance, string cbFunction) {}
 int Save(string mod, string oid, string jsonString, UApiCallbackBase cb) {}
 ```
 
 ### Loading Json From API
 ```cpp
 int Load(string mod, string oid, UApiCallbackBase cb, string jsonString = "{}") {}
-int Load(string mod, string oid, Class instance, string function, string jsonString = "{}") {}
+int Load(string mod, string oid, Class cbInstance, string cbFunction, string jsonString = "{}") {}
 ```	
 
 ### Query from the API
 ```cpp	
 int Query(string mod, UApiQueryBase query, UApiCallbackBase cb) {}
-int Query(string mod, UApiQueryBase query, Class instance, string function) {}
+int Query(string mod, UApiQueryBase query, Class cbInstance, string cbFunction) {}
 ```
 
 ### Increment a value on the API
@@ -185,14 +185,14 @@ Plan to eventually have ability to set min and max values.
 ```cpp
 int Transaction(string mod, string oid, string element, float value) {}
 int Transaction(string mod, string oid, string element, float value, UApiCallbackBase cb) {}
-int Transaction(string mod, string oid, string element, float value, Class instance, string function) {}
+int Transaction(string mod, string oid, string element, float value, Class cbInstance, string cbFunction) {}
 ```
 
 ### Updates an element in the database
 ```cpp
 int Update(string mod, string oid, string element, string value, string operation = UpdateOpts.SET) {}
 int Update(string mod, string oid, string element, string value, string operation, UApiCallbackBase cb) {}
-int Update(string mod, string oid, string element, string value, string operation, Class instance, string function) {}
+int Update(string mod, string oid, string element, string value, string operation, Class cbInstance, string cbFunction) {}
 ```
 
 ## Globals Json API
@@ -202,16 +202,16 @@ UApi().globals().
 ```
 ```cpp
 int Save(string mod, string jsonString) {}
-int Save(string mod, string jsonString, Class instance, string function) {}
+int Save(string mod, string jsonString, Class cbInstance, string cbFunction) {}
 int Save(string mod, string jsonString, UApiCallbackBase cb) {}
 
-int Load(string mod, Class instance, string function, string jsonString = "{}") {}
+int Load(string mod, Class cbInstance, string cbFunction, string jsonString = "{}") {}
 int Load(string mod, UApiCallbackBase cb, string jsonString = "{}") {}
 	
 int Increment(string mod, string element, float value = 1){}
 	
 int Transaction(string mod, string element, float value) {}
-int Transaction(string mod, string element, float value, Class instance, string function) {}
+int Transaction(string mod, string element, float value, Class cbInstance, string cbFunction) {}
 int Transaction(string mod, string element, float value, UApiCallbackBase cb) {}
 
 //This will change to match 
@@ -288,9 +288,9 @@ You can always check and refresh the Math Random stock using `UApi().CheckAndRen
 * _This documentation references the 1.1.0 Version if you want to use this just wait till the 1.1.0 release_
 ```cpp
 //Gets an array of random number from  0 to 65535 returns `UApiRandomNumberResponse`
-int UApi().api().RandomNumbers(int count/*Max 2048*/, Class instance, string function, string oid = "", bool ReturnString = false){}
+int UApi().api().RandomNumbers(int count/*Max 2048*/, Class cbInstance, string cbFunction, string oid = "", bool ReturnString = false){}
 //Gets an array of random number from  -2147483647 to 2147483647 returns `UApiRandomNumberResponse`
-int UApi().api().RandomNumbersFull(int count/*Max 4096*/, Class instance, string function, bool ReturnString = false, string oid = ""){}
+int UApi().api().RandomNumbersFull(int count/*Max 4096*/, Class cbInstance, string cbFunction, bool ReturnString = false, string oid = ""){}
 ```
 ### Random Number Callback function
 ```c
@@ -308,9 +308,9 @@ or use [Microsoft Translate API](https://www.microsoft.com/en-us/translator/busi
 * _This Documentation is for the Revised 1.1.0 Version_
 The microsoft API allows multiple languages 
 ```cpp
-int UApi().api().Translate(string Text, string To, string From, Class instance, string function, string oid = "", bool ReturnString = false){}
+int UApi().api().Translate(string Text, string To, string From, Class cbInstance, string cbFunction, string oid = "", bool ReturnString = false){}
 /* If you know the person is using the Microsoft API it can auto detect the from and translate to multiple languages in one request */
-int UApi().api().Translate(string Text, TStringArray To, Class instance, string function, string oid = "", bool ReturnString = false){}
+int UApi().api().Translate(string Text, TStringArray To, Class cbInstance, string cbFunction, string oid = "", bool ReturnString = false){}
 ```
 ### Translation Callback function
 ```c
