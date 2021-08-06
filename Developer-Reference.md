@@ -153,7 +153,7 @@ There are two main ways to receive the call backs
 UApi().db(PLAYER_DB).   //Client Side reads to only their own GUID
 UApi().db(OBJECT_DB).    //Client Side reads to all data
 ```
-There are two ways to handle the callbacks the main way being specifying the Instance and Function which by default returns the json string using the [JSON Callback Function](JSON-Callback-Function) or to use a UApiCallback `UApiCallback<T>(cbInstance, cbFunction)` which this you can specify a class that the object will be convert to and will pass that class instead of the string.
+There are two ways to handle the callbacks the main way being specifying the Instance and Function which by default returns the json string using the [JSON Callback Function](JSON-Callback-Function) or to use a UApiCallback `UApiCallback< T >(cbInstance, cbFunction)` where T is the class that the object will be convert to and will pass that class instead of the string.
 
 
 ### Saving Json to API
