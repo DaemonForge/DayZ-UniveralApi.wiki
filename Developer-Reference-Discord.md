@@ -82,6 +82,72 @@ protected void CBCallBackFunction(int cid, int status, string oid/*GUID/PlainID*
    }
 }
 ```
+## Get Users current Voice Channel
+```cpp 
+int GetUsersChannel(string GUID, Class instance, string function, bool ReturnString = false) {}
+```
+### Get Users Channel Callback Function
+```cpp
+protected void CBCallBackFunction(int cid, int status, string oid/*GUID*/, UApiDiscordStatusObject data) {
+   if ( status == UAPI_SUCCESS ){
+      //Returned user's current voice channel data.oid
+   } else if ( status == UAPI_NOTFOUND ){
+      //User isn't in a discord voice channel
+   } else if ( status == UAPI_NOTSETUP ){
+      //User's Discord isn't setup
+   }
+}
+```
+## Move User to Channel
+```cpp
+int MoveTo(string GUID, string ChannelId, Class instance = NULL , string function = "", bool ReturnString = false) {}
+```
+### Move User To Channel Callback Function
+```cpp
+protected void CBCallBackFunction(int cid, int status, string oid/*GUID*/, StatusObject data) {
+   if ( status == UAPI_SUCCESS ){
+      //User successfully was moved to channel
+   } else if ( status == UAPI_NOTFOUND ){
+      //User isn't in a discord voice channel
+   } else if ( status == UAPI_NOTSETUP ){
+      //User's Discord isn't setup
+   }
+}
+```
+## Kick User from Voice Channels
+```cpp
+int KickUser(string GUID, string Reason = "", Class instance = NULL , string function = "", bool ReturnString = false) {}
+```
+### Get Users Channel Callback Function
+```cpp
+protected void CBCallBackFunction(int cid, int status, string oid/*GUID*/, StatusObject data) {
+   if ( status == UAPI_SUCCESS ){
+      //User successfully was kicked from channel
+   } else if ( status == UAPI_NOTFOUND ){
+      //User isn't in a discord voice channel
+   } else if ( status == UAPI_NOTSETUP ){
+      //User's Discord isn't setup
+   }
+}
+```
+## Mute User 
+```cpp
+                 /*true to mute/false to unmute*/,
+int MuteUser(string GUID, bool ToMute Class instance, string function, bool ReturnString = false) {}
+```
+### Get Users Channel Callback Function
+```cpp
+protected void CBCallBackFunction(int cid, int status, string oid/*GUID*/, StatusObject data) {
+   if ( status == UAPI_SUCCESS ){
+      //User successfully muted user
+   } else if ( status == UAPI_NOTFOUND ){
+      //User isn't in a discord voice channel
+   } else if ( status == UAPI_NOTSETUP ){
+      //User's Discord isn't setup
+   }
+}
+```
+
 # Channel Functions
 ## Create a Channel
 - _Can Only be used server side_
