@@ -6,7 +6,7 @@ UApi().ds().AddRole("GUID", "ROLEID");
 
 UApi().ds().UserSend("GUID", "Message to dm to user");
 
-UApi().ds().ChannelMessages("CHANNELID", callbackInstance, "CBCallBackFunction");
+UApi().ds().ChannelMessages("CHANNELID", CallbackInstance, "CBCallBackFunction");
 
 protected void CBCallBackFunction(int cid, int status, string oid/*Channel ID*/, UApiDiscordMessagesResponse data) {
    if ( status == UAPI_SUCCESS ){
