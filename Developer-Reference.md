@@ -239,7 +239,7 @@ void CallbackFunction(int cid, int status, string oid, string data){
    } else if (status == UAPI_TIMEOUT) {
       //Most likely the API is down
    } else {
-      //Some Other Happened
+      //Some Other Error Happened
    }
 }
 ```
