@@ -309,7 +309,7 @@ or use [Microsoft Translate API](https://www.microsoft.com/en-us/translator/busi
 The microsoft API allows multiple languages 
 ```cpp
 int UApi().api().Translate(string Text, string To, string From, Class cbInstance, string cbFunction, string oid = "", bool ReturnString = false){}
-/* If you know the person is using the Microsoft API it can auto detect the from and translate to multiple languages in one request */
+/* If you know the Web Service is using the Microsoft API it can auto detect the from and translate to multiple languages in one request */
 int UApi().api().Translate(string Text, TStringArray To, Class cbInstance, string cbFunction, string oid = "", bool ReturnString = false){}
 ```
 ### Translation Callback function
