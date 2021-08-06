@@ -7,6 +7,7 @@
 * [Quantum Random](#Quantum-Random)
 * [Translation](#Translation)
 * [Toxicity](#Toxicity)
+* [Steam Query](#Steam-Query)
 * [QnA](#QnA)
 
 # Discord
@@ -152,6 +153,8 @@ There are two main ways to receive the call backs
 UApi().db(PLAYER_DB).   //Client Side reads to only their own GUID
 UApi().db(OBJECT_DB).    //Client Side reads to all data
 ```
+There are two ways to handle the callbacks the main way being specifying the Instance and Function 
+
 
 ### Saving Json to API
 ```cpp
@@ -319,9 +322,32 @@ protected void CBMyCallBackFunction(int cid, int status, string oid, UApiTransla
 ```
 
 ## Toxicity 
-Use's Tensorflow [Toxicity Classifier](https://github.com/tensorflow/tfjs-models/tree/master/toxicity)
+Uses Tensorflow [Toxicity Classifier](https://github.com/tensorflow/tfjs-models/tree/master/toxicity)
+```c
+int UApi().api().Toxicity(string text, Class cbInstance, string cbFunction, string oid = "", bool ReturnString = false){}
+```
+### Toxicity Callback function
+```c
+protected void CBMyCallBackFunction(int cid, int status, string oid, UApiToxicityResponse data){
+   if (status == UAPI_SUCCESS){
+      //Translation Response
+   }
+}
+```
+## Steam Query
+Checks performance a steam query on the server
+```c
+int UApi().api().SteamQuery(string ip, string queryPort, Class cbInstance, string cbFunction, string oid = "", bool ReturnString = false){}
+```
 
-
+### Steam Query Callback function
+```c
+protected void CBMyCallBackFunction(int cid, int status, string oid, UApiServerStatus data){
+   if (status == UAPI_SUCCESS){
+      //Translation Response
+   }
+}
+```
 ## QnA
 Need Account and Api Keys from [qnamaker.ai](https://www.qnamaker.ai/)
 
