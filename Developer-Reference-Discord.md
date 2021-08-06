@@ -22,7 +22,7 @@ protected void CBCallBackFunction(int cid, int status, string oid/*Channel ID*/,
 This will return a `UApiDiscordUser` Object that contains the roles and discord info
 - _Client side you can only get the player's Discord Object for the player the auth token is issued to_
 ```cpp
-int GetUser(string GUID, Class instance, string function, bool ReturnString = false) {}	
+int GetUser(string GUID, Class cbInstance, string cbFunction, bool ReturnString = false) {}	
 ```
 ### GetUser Callback function
 ```cpp
@@ -41,11 +41,11 @@ protected void CBCallBackFunction(int cid, int status, string oid/*GUID/PlainID*
 - _Can Only be used server side_
 ### Add Role
 ```cpp
-int AddRole(string GUID, string RoleId, Class instance = NULL, string function = "", bool ReturnString = false) {}
+int AddRole(string GUID, string RoleId, Class cbInstance = NULL, string cbFunction = "", bool ReturnString = false) {}
 ```
 ### Remove Role
 ```cpp
-int RemoveRole(string GUID, string RoleId, Class instance = NULL, string function = "", bool ReturnString = false) {}
+int RemoveRole(string GUID, string RoleId, Class cbInstance = NULL, string cbFunction = "", bool ReturnString = false) {}
 ```
 ### Add & Remove Roles Callback Function
 Returns' the Updated User Object with a status
@@ -67,7 +67,7 @@ protected void CBCallBackFunction(int cid, int status, string oid/*GUID/PlainID*
 Sends a DM to a user's discord returns `UApiDiscordStatusObject`
 - _Can Only be used server side_
 ```cpp
-int UserSend(string GUID, string message,  Class instance = NULL, string function = "", bool ReturnString = false){}
+int UserSend(string GUID, string message,  Class cbInstance = NULL, string cbFunction = "", bool ReturnString = false){}
 ```
 ### Send Message Callback
 ```cpp
@@ -86,7 +86,7 @@ protected void CBCallBackFunction(int cid, int status, string oid/*GUID/PlainID*
 ## Create a Channel
 - _Can Only be used server side_
 ```cpp
-int ChannelCreate(string Name, UApiChannelOptions Options = NULL, Class instance = NULL, string function = "", bool ReturnString = false) {}
+int ChannelCreate(string Name, UApiChannelOptions Options = NULL, Class cbInstance = NULL, string cbFunction = "", bool ReturnString = false) {}
 ```
 ### Create Channel Callback
 ```cpp
@@ -100,7 +100,7 @@ protected void CBCallBackFunction(int cid, int status, string oid/*Channel Name*
 ## Deletes the Channel in the discord
 - _Can Only be used server side_
 ```cpp
-int ChannelDelete(string id, string reason, Class instance = NULL, string function = "", bool ReturnString = false){}
+int ChannelDelete(string id, string reason, Class cbInstance = NULL, string cbFunction = "", bool ReturnString = false){}
 ```
 ### Deletes Channel Callback
 ```cpp
@@ -113,7 +113,7 @@ protected void CBCallBackFunction(int cid, int status, string oid/*Channel Id*/,
 ## Edits a channel in the discord
 - _Can Only be used server side_
 ```cpp
-int ChannelEdit(string id, string reason, autoptr UApiChannelUpdateOptions options, Class instance = NULL, string function = "", bool ReturnString = false){}
+int ChannelEdit(string id, string reason, autoptr UApiChannelUpdateOptions options, Class cbInstance = NULL, string cbFunction = "", bool ReturnString = false){}
 ```
 ### Edit Channel Callback
 ```cpp
@@ -127,8 +127,8 @@ protected void CBCallBackFunction(int cid, int status, string oid/*Channel Id*/,
 - _Server side full permissions that the bot has_
 - _Client side Bot and connected discord user must have Perms as well_
 ```cpp
-int ChannelSend(string id, string message, Class instance = NULL, string function = "", bool ReturnString = false){}
-int ChannelSendEmbed(string id, UApiDiscordEmbed message, Class instance = NULL, string function = "", bool ReturnString = false){}
+int ChannelSend(string id, string message, Class cbInstance = NULL, string cbFunction = "", bool ReturnString = false){}
+int ChannelSendEmbed(string id, UApiDiscordEmbed message, Class cbInstance = NULL, string cbFunction = "", bool ReturnString = false){}
 ```
 ### Send Messages to Channel Callback
 ```cpp
@@ -147,7 +147,7 @@ Get an array of all the messages in the specified Channel
 - _Server side full permissions that the bot has_
 - _Client side Bot and connected discord user must have Perms as well_
 ```cpp
-int ChannelMessages(string id,  Class instance, string function, autoptr UApiDiscordChannelFilter filter = NULL, bool ReturnString = false){}
+int ChannelMessages(string id,  Class cbInstance, string cbFunction, autoptr UApiDiscordChannelFilter filter = NULL, bool ReturnString = false){}
 ```
 ### Channel Messages Callback Function
 ```cpp
@@ -172,7 +172,7 @@ string Link(string PlainId = ""){}
 
 ## Check Discord
 ```cpp
-int CheckDiscord(string PlainId, Class instance, string function,  string baseUrl = "", bool ReturnString = false){}
+int CheckDiscord(string PlainId, Class cbInstance, string cbFunction,  string baseUrl = "", bool ReturnString = false){}
 ```
 ### Check Callback
 ```cpp
