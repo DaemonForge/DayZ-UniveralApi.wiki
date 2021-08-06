@@ -84,7 +84,7 @@ protected void CBCallBackFunction(int cid, int status, string oid/*GUID/PlainID*
 ```
 ## Get Users current Voice Channel
 ```cpp 
-int GetUsersChannel(string GUID, Class instance, string function, bool ReturnString = false) {}
+int GetUsersChannel(string GUID, Class cbInstance, string cbFunction, bool ReturnString = false) {}
 ```
 ### Get Users Channel Callback Function
 ```cpp
@@ -100,7 +100,7 @@ protected void CBCallBackFunction(int cid, int status, string oid/*GUID*/, UApiD
 ```
 ## Move User to Channel
 ```cpp
-int MoveTo(string GUID, string ChannelId, Class instance = NULL , string function = "", bool ReturnString = false) {}
+int MoveTo(string GUID, string ChannelId, Class cbInstance = NULL , string cbFunction = "", bool ReturnString = false) {}
 ```
 ### Move User To Channel Callback Function
 ```cpp
@@ -116,7 +116,7 @@ protected void CBCallBackFunction(int cid, int status, string oid/*GUID*/, Statu
 ```
 ## Kick User from Voice Channels
 ```cpp
-int KickUser(string GUID, string Reason = "", Class instance = NULL , string function = "", bool ReturnString = false) {}
+int KickUser(string GUID, string Reason = "", Class cbInstance = NULL , string cbFunction = "", bool ReturnString = false) {}
 ```
 ### Kick User Callback Function
 ```cpp
@@ -133,7 +133,7 @@ protected void CBCallBackFunction(int cid, int status, string oid/*GUID*/, Statu
 ## Mute User 
 ```cpp
                  /*true to mute/false to unmute*/,
-int MuteUser(string GUID, bool ToMute Class instance, string function, bool ReturnString = false) {}
+int MuteUser(string GUID, bool ToMute, Class cbInstance, string cbFunction, bool ReturnString = false) {}
 ```
 ### Mute User Callback Function
 ```cpp
