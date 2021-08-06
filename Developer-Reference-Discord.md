@@ -118,7 +118,7 @@ protected void CBCallBackFunction(int cid, int status, string oid/*GUID*/, Statu
 ```cpp
 int KickUser(string GUID, string Reason = "", Class instance = NULL , string function = "", bool ReturnString = false) {}
 ```
-### Get Users Channel Callback Function
+### Kick User Callback Function
 ```cpp
 protected void CBCallBackFunction(int cid, int status, string oid/*GUID*/, StatusObject data) {
    if ( status == UAPI_SUCCESS ){
@@ -135,7 +135,7 @@ protected void CBCallBackFunction(int cid, int status, string oid/*GUID*/, Statu
                  /*true to mute/false to unmute*/,
 int MuteUser(string GUID, bool ToMute Class instance, string function, bool ReturnString = false) {}
 ```
-### Get Users Channel Callback Function
+### Mute User Callback Function
 ```cpp
 protected void CBCallBackFunction(int cid, int status, string oid/*GUID*/, StatusObject data) {
    if ( status == UAPI_SUCCESS ){
