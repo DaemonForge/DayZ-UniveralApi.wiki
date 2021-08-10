@@ -147,6 +147,21 @@ protected void CBCallBackFunction(int cid, int status, string oid/*GUID*/, Statu
    }
 }
 ```
+## Set Users Discord Nickname
+```cpp
+int SetNickname(string GUID, string Nickname= "", Class cbInstance = NULL , string cbFunction = "", bool ReturnString = false) {}
+```
+### Set Nickname Callback Function
+```cpp
+protected void CBCallBackFunction(int cid, int status, string oid/*GUID*/, StatusObject data) {
+   if ( status == UAPI_SUCCESS ){
+      //User successfully was kicked from channel
+   } else if ( status == UAPI_NOTSETUP ){
+      //User's Discord isn't setup
+   }
+}
+```
+
 
 # Channel Functions
 ## Create a Channel
