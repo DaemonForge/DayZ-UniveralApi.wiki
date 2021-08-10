@@ -148,6 +148,7 @@ protected void CBCallBackFunction(int cid, int status, string oid/*GUID*/, Statu
 }
 ```
 ## Set Users Discord Nickname
+This will not work on the discord server administrators
 ```cpp
 int SetNickname(string GUID, string Nickname= "", Class cbInstance = NULL , string cbFunction = "", bool ReturnString = false) {}
 ```
