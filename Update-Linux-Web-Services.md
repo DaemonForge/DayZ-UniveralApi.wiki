@@ -9,7 +9,7 @@ cd /var/opt/DayZWebApi
 ```
 3. Download file and override the existing file
 ```bash
-sudo wget https://github.com/daemonforge/DayZ-UniveralApi/releases/download/1.1.3/dayzwebservice-linux -O dayzwebservice-linux
+sudo wget https://github.com/daemonforge/DayZ-UniveralApi/releases/download/Latest-Linux/dayzwebservice-linux -O dayzwebservice-linux
 ```
 4. make sure it has execute permissions 
 ```bash
