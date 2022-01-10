@@ -266,3 +266,50 @@ protected void CBCallBackFunction(int cid, int status, string oid/*GUID/PlainID*
    }
 }
 ```
+
+
+## Discord User Object
+```c
+
+class UApiDiscordUser extends StatusObject {
+	/*  
+	id
+	Discord ID this is the discord id of the player
+	*/
+	string id;  
+        /* 
+        Username
+        Discord Username of the user
+        */
+	string Username; 
+	/*
+	Discriminator
+	The four Digit Discriminator for the player
+        */
+	string Discriminator;
+	/*
+	Avatar
+	A link to the player Avatar
+        */
+	string Avatar;
+	
+	/*
+	Roles
+	An Array of all the roles the player has roles are ID#
+        */
+	TStringArray Roles;
+	
+	/*
+	VoiceChannel
+	The ID of the current voice channel the player is in
+        */
+	string VoiceChannel;
+	
+	/*
+	HasRole
+	A quick check if the player has the role specified 
+        */
+	bool HasRole(string roleid)
+	
+}
+```
