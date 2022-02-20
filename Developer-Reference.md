@@ -80,7 +80,7 @@ Will return status of `UAPI_SUCCESS` if operations was successful
 ```cpp
 int Transaction(string oid, string element, float value){}
 int Transaction(string oid, string element, float value, Class cbInstance, string cbFunction){}
-int Transaction(string oid, string element, float value, float min, float max, Class cbInstance, string cbFunction){} // Coming in 1.1.0
+int Transaction(string oid, string element, float value, float min, float max, Class cbInstance, string cbFunction){}
 ```
 ### Transactions Call back function
 ```cpp
@@ -283,7 +283,7 @@ int remaining = Math.QRandomRemaining();
 ```
 ### Request your own random numbers
 You can always check and refresh the Math Random stock using `UApi().CheckAndRenewQRandom()`
-* _This documentation references the 1.1.0 Version if you want to use this just wait till the 1.1.0 release_
+
 ```cpp
 //Gets an array of random number from  0 to 65535 returns `UApiRandomNumberResponse`
 int UApi().api().RandomNumbers(int count/*Max 2048*/, Class cbInstance, string cbFunction, string oid = "", bool ReturnString = false){}
