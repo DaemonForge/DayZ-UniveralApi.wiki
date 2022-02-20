@@ -249,14 +249,12 @@ void CallbackFunction(int cid, int status, string oid, string data){
 # Misc APIs
 
 ## NOTE
-* _**Lots of these are being overhauled in 1.1.0 so keep that in mind for now**_
 
 ## Quantum Random
 This uses the [ANU Quantum Random Number API](https://qrng.anu.edu.au/) to generate truly random numbers I also pre generate numbers as soon as the Mod is ready for modders to they don't have to worry about having to worry about call backs and can use functions they are familiar with.
 
 4096 numbers are generated on both client and server, server side every 10 minutes it will check to see if its below 2000 numbers and generate more. client side its slower at every 25 minutes when the the client renews it's auth token
 ### Math Functions
-_This works as of 1.0.0_
 ```cpp
 /*
 QRandom
@@ -305,7 +303,6 @@ protected void CBMyCallBackFunction(int cid, int status, string oid, UApiRandomN
 By default uses my libre translate api https://translate.daemonforge.dev/
 You can setup your own with [https://github.com/LibreTranslate/LibreTranslate](https://github.com/LibreTranslate/LibreTranslate)
 or use [Microsoft Translate API](https://www.microsoft.com/en-us/translator/business/translator-api/) These are configured on the WebService side. as a modder you can just use the functions, Microsoft's is better and more accurate and has a free tier 
-* _This Documentation is for the Revised 1.1.0 Version_
 The microsoft API allows multiple languages 
 ```cpp
 int UApi().api().Translate(string Text, string To, string From, Class cbInstance, string cbFunction, string oid = "", bool ReturnString = false){}
